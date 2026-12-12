@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정책골든벨 대비 – 정보보호 · Compliance & Ethics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --blue:#3461e0; --blue-d:#1f3fa8; --blue-l:#eaf0ff; --ink:#1a1f2e; --sub:#5b6478;
+  --line:#e3e7ef; --bg:#f6f8fc; --card:#fff; --red:#d1435b; --red-l:#fdecef;
+  --green:#1f9d6b; --green-l:#e6f6ef; --amber:#c98a0b; --amber-l:#fff6df; --teal:#2b8a96;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#2448c4 0%,#3461e0 55%,#5b86ff 100%);color:#fff;padding:44px 0 36px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:99px;font-size:13px;margin-bottom:12px}
+.hero h1{margin:0 0 8px;font-size:30px;letter-spacing:-.5px}
+.hero p{margin:0;opacity:.9}
+.hero .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero .chips a{background:#fff;color:var(--blue-d);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.top a{white-space:nowrap;text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:99px;color:var(--sub);border:1px solid var(--line);background:#fff}
+nav.top a.part{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+
+/* sections */
+.part-head{margin:48px 0 8px;display:flex;align-items:center;gap:12px}
+.part-head .num{width:46px;height:46px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.part-head h2{margin:0;font-size:26px;letter-spacing:-.4px}
+h3.sec{font-size:20px;margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue);display:flex;gap:8px;align-items:center}
+h3.sec small{font-size:13px;color:var(--sub);font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;margin:14px 0;box-shadow:0 2px 6px rgba(20,40,90,.04)}
+.card h4{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+.card h4 .b{background:var(--blue-l);color:var(--blue-d);font-size:12px;padding:2px 8px;border-radius:6px;font-weight:700}
+.card p{margin:6px 0}
+ul,ol{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.kw{color:var(--blue-d);font-weight:700}
+.warn{color:var(--red);font-weight:700}
+.note{font-size:13px;color:var(--sub);background:#f1f3f8;border-radius:10px;padding:10px 12px;margin-top:10px}
+.case{border-left:4px solid var(--amber);background:var(--amber-l);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0}
+.case b.t{display:block;margin-bottom:4px}
+.result{display:inline-block;background:var(--red-l);color:var(--red);font-weight:700;padding:3px 10px;border-radius:8px;margin-top:4px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{background:var(--blue-l);color:var(--blue-d);font-weight:700}
+.tbl{overflow-x:auto}
+
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile .h{font-weight:800;font-size:16px;margin-bottom:4px}
+.tile .s{font-size:13px;color:var(--sub)}
+.tile.blue{background:var(--blue-l);border-color:#cbd8ff}
+.tile.red{background:var(--red-l);border-color:#f6c9d1}
+.tile.green{background:var(--green-l);border-color:#bfe8d5}
+
+.big{font-size:30px;font-weight:800;color:var(--blue-d);letter-spacing:-1px;line-height:1.1}
+.big small{font-size:14px;font-weight:600;color:var(--sub);margin-left:2px}
+
+/* bars */
+.bar{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.bar .t{height:22px;background:#eef1f7;border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#6b8fff);border-radius:6px}
+.bar .v{font-weight:700;text-align:right}
+
+/* steps */
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.step:before{counter-increment:s;content:counter(s);flex:0 0 28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+
+/* quiz */
+.quiz .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.quiz .q .qt{font-weight:600;margin-bottom:10px}
+.quiz .q .qt b{color:var(--blue);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:14px;border:1px solid var(--line);background:#f8f9fc;border-radius:10px;padding:8px 14px;cursor:pointer;text-align:left}
+.opts.ox button{min-width:64px;text-align:center;font-weight:800;font-size:18px}
+.opts button:hover{border-color:var(--blue)}
+.opts button.ok{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:700}
+.opts button.ng{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.opts button:disabled{cursor:default}
+.exp{display:none;margin-top:10px;font-size:14px;padding:10px 12px;border-radius:10px;background:#f1f3f8}
+.exp.show{display:block}
+.score{position:sticky;top:58px;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:14px}
+.score button{font:inherit;font-size:13px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
+
+/* summary */
+.sum{background:linear-gradient(180deg,#fff, #f4f7ff);border:2px solid var(--blue);border-radius:var(--r);padding:18px}
+.sum .row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed #d5ddf0}
+.sum .row:last-child{border-bottom:0}
+.sum .row b{color:var(--blue-d)}
+@media (max-width:560px){
+  .hero h1{font-size:24px}
+  .sum .row{grid-template-columns:1fr;gap:2px}
+  .bar{grid-template-columns:64px 1fr 64px}
+  .big{font-size:26px}
+}
+svg text{font-family:Pretendard,sans-serif}
+footer{padding:40px 0 60px;color:var(--sub);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">SVP 경력입문교육 · 정책골든벨 대비</span>
+    <h1>정보보호 · Compliance &amp; Ethics<br>핵심 정리 노트</h1>
+    <p>교육자료 내용만 정리했어요. 자료에 없는 내용은 넣지 않았어요.</p>
+    <div class="chips">
+      <a href="#p1">Ⅰ. 정보보호</a>
+      <a href="#p2">Ⅱ. Compliance &amp; Ethics</a>
+    </div>
+  </div>
+</header>
+
+<nav class="top"><div class="wrap">
+  <a class="part" href="#p1">Ⅰ 정보보호</a>
+  <a href="#p1-1">핵심 정리</a><a href="#p1-2">비교표</a><a href="#p1-3">예상 문제</a><a href="#p1-4">한 장 요약</a>
+  <a class="part" href="#p2">Ⅱ Compliance</a>
+  <a href="#p2-1">핵심 정리</a><a href="#p2-2">비교표</a><a href="#p2-3">예상 문제</a><a href="#p2-4">한 장 요약</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= PART 1 ================= -->
+<div class="part-head" id="p1"><div class="num">Ⅰ</div><h2>정보보호</h2></div>
+
+<h3 class="sec" id="p1-1">Ⅰ-1. 핵심 정리</h3>
+
+<div class="card">
+  <h4><span class="b">①</span>2025년 보안사고와 피해</h4>
+  <p style="font-size:13px;color:var(--sub);margin-bottom:4px">과징금 규모 (억 원)</p>
+  <div class="bar"><span>SKT</span><span class="t"><i style="width:100%"></i></span><span class="v">1,348</span></div>
+  <div class="bar"><span>롯데카드</span><span class="t"><i style="width:60%"></i></span><span class="v">최대 810</span></div>
+  <div class="bar"><span>예스24</span><span class="t"><i style="width:15%"></i></span><span class="v">최대 201</span></div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="tile"><div class="h">SKT</div><div class="s">역대 최대 과징금 · 이탈자 <b>83.5만</b> · 피해액 <b>1조↑</b> 추정</div></div>
+    <div class="tile"><div class="h">롯데카드</div><div class="s">한 달 <b>16만</b> 해지 · 재발급 등 <b>180억</b> · 개인정보 <b>297만</b> 명 유출</div></div>
+    <div class="tile"><div class="h">예스24</div><div class="s">랜섬웨어(2025.6.9)로 <b>4일</b> 마비 · 해커에 <b>48억</b> 지불(추정)</div></div>
+  </div>
+  <ul style="margin-top:10px">
+    <li>쿠팡: 계정 <b>3,370만</b> 개 유출(이름·전화번호·주소) · KT: 소액결제 피해, 서버 해킹</li>
+    <li>기업 해킹 <b>하루 3.8건</b> (2021년~올해 8월 누적 6,447건)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4><span class="b">②</span>회사가 보호하는 5대 자산</h4>
+  <div class="grid g5">
+    <div class="tile blue"><div class="h">재무</div><div class="s">현금·예금·주식·매출채권</div><div class="s warn" style="margin-top:6px">피싱메일로 구매대금 갈취</div></div>
+    <div class="tile blue"><div class="h">물적</div><div class="s">공장·건물·기계·차량</div><div class="s warn" style="margin-top:6px">비인가자 출입 → 파괴·도난</div></div>
+    <div class="tile blue"><div class="h">IT</div><div class="s">H/W·S/W·클라우드·데이터</div><div class="s warn" style="margin-top:6px">해킹 → 개인정보 유출</div></div>
+    <div class="tile blue"><div class="h">인적</div><div class="s">기술·노하우·경험·지식</div><div class="s warn" style="margin-top:6px">내부자 포섭 → 핵심기술 유출</div></div>
+    <div class="tile blue"><div class="h">지적</div><div class="s">특허·저작권·상표권·디자인권</div><div class="s warn" style="margin-top:6px">산업스파이 → 영업비밀 탈취</div></div>
+  </div>
+  <p class="note">회의록, 메일, 업무 대화, 아이디어, 그리고 <b>나 자신까지</b> 모두 회사의 중요한 자산이에요.</p>
+</div>
+
+<div class="card">
+  <h4><span class="b">③</span>비밀유지계약서(Agreement)</h4>
+  <ul>
+    <li><span class="kw">목적</span>: 영업비밀 등의 정보를 비밀로 유지·보호</li>
+    <li><span class="kw">영업비밀</span>: 공공연히 알려져 있지 않고 + 독립된 경제적 가치. 업무 관련 제3자에게서 알게 된 정보도 포함</li>
+    <li><span class="kw">제5조</span> 보안시스템을 통한 이력 수집·활용 동의 — 목적 3가지
+      <ol><li>영업비밀 보호·유출 방지</li><li>정보통신망 원활한 운영·유지</li><li>회사 자산 오남용·업무 외 사용 차단</li></ol></li>
+    <li>이력(출입·반출입, CCTV, 망 접속, PC, 문서, 파일 암호화, 출력물, 모바일 카메라 차단)은 회사가 보관·필요시 열람</li>
+    <li>반출 자산·파일: <b>보안검색(차량 포함)</b>, 보관, 열람, 복사, 암호화 해제, 삭제, 분석, 복구에 동의</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4><span class="b">④</span>사내 생활 기준</h4>
+  <div class="tbl"><table>
+    <tr><th>항목</th><th>사외</th><th>사내 규칙</th></tr>
+    <tr><td>신원 확인</td><td>주민등록증·운전면허증</td><td><span class="kw">사원증 지참</span></td></tr>
+    <tr><td>메일·메신저</td><td>구글·카카오톡·텔레그램</td><td><span class="kw">회사 제공 업무용</span>만</td></tr>
+    <tr><td>자료 관리</td><td>외부 클라우드·USB</td><td>대외비 → <span class="kw">외부 저장소 접속·업로드 차단</span></td></tr>
+    <tr><td>인터넷</td><td>블로그·웹툰·게임·생성형 AI</td><td><span class="kw">비업무 사이트·외부 AI 접근 제한</span></td></tr>
+  </table></div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑤</span>출입할 때</h4>
+  <div class="grid g2">
+    <div class="tile"><div class="h">휴대폰</div><div class="s">촬영금지 → 보안스티커 부착 <b>또는</b> MDM/EMM 설치(입문 시 카메라 자동 차단)<br>통제: 테더링 · PC연결 · 카메라 · 저장장치</div></div>
+    <div class="tile"><div class="h">반입 제한</div><div class="s">저장매체: 노트북·태블릿·USB·SSD·HDD (E-Book·PDA·게임기·전자사전도)<br>촬영기기: 디카·필름카메라·블랙박스·폴라로이드</div></div>
+  </div>
+  <p class="note">MDM = Mobile Device Management · EMM = Enterprise Mobility Management · 보안봉투/스티커 <b class="warn">훼손 시 보안위규</b></p>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑥</span>PC 보안SW (설치 필수)</h4>
+  <div class="grid g2">
+    <div class="tile blue"><div class="h">V3 · 백신</div><div class="s">악성코드·바이러스 실시간 탐지</div></div>
+    <div class="tile blue"><div class="h">Escort · PC통제</div><div class="s">Wi-Fi·USB 등 통신·저장장치 제어</div></div>
+    <div class="tile blue"><div class="h">Nasca · 문서 암호화</div><div class="s">유출돼도 열람 불가</div></div>
+    <div class="tile blue"><div class="h">SecuPrint·PrintChaser · 출력물</div><div class="s">대외비·극비 인쇄물 보안용지·워터마크로 추적</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑦</span>메일 보안</h4>
+  <div class="grid g2" style="align-items:center">
+    <div style="text-align:center">
+      <svg viewBox="0 0 200 200" width="190" height="190" role="img" aria-label="2025년 외부 유입 메일 비율">
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#3461e0" stroke-width="34"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#d1435b" stroke-width="34"
+          stroke-dasharray="113.04 439.82" transform="rotate(-90 100 100)"/>
+        <text x="100" y="94" text-anchor="middle" font-size="13" fill="#5b6478">외부 유입</text>
+        <text x="100" y="114" text-anchor="middle" font-size="17" font-weight="800" fill="#1a1f2e">13억 8천만</text>
+      </svg>
+      <div style="font-size:13px"><b style="color:var(--red)">■ 25.7%</b> 장비 차단(약 3억 6천만) · <b style="color:var(--blue)">■ 74.3%</b> 임직원 수신</div>
+    </div>
+    <div>
+      <p>Knox Portal · <b>@samsung.com</b> (삼성 전 관계사 공통)</p>
+      <p>수신 메일 중 악성 포함 가능 <b>39만 건(0.038%)</b> → 장비 차단엔 한계, 각별한 주의</p>
+      <p><b>악성메일 유형</b></p>
+      <ul>
+        <li>개인정보 입력 유도: 포털·금융기관 사칭, ID/PWD·카드·OTP</li>
+        <li>스크립트 첨부: 세금계산서·택배 위장 → 브라우저 감염</li>
+        <li>문서 첨부(이력서): 악성 매크로 → <span class="warn">'콘텐츠 사용' 클릭 금지</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="case"><b class="t">도메인 확인</b>정상 <b>hometax</b>.go.kr vs 사칭 <b class="warn">homtext</b>.go.kr · 공식 로고(사이트) 확인</div>
+  <p style="margin-top:14px"><b>외부 메일 발신 3원칙</b></p>
+  <div class="steps">
+    <div class="step"><div><b>개인메일 사용금지</b><br><span style="font-size:13px;color:var(--sub)">Gmail·Naver·카카오 ✗ → Knox Portal로 외부 발신</span></div></div>
+    <div class="step"><div><b>외부 수신인 1명 이상 → 개인별 발신 또는 비밀참조</b></div></div>
+    <div class="step"><div><b>외부 첨부파일 → 부서장 승인 후 발신</b><br><span style="font-size:13px;color:var(--sub)">회사 정책에 따라 대외자료전송시스템 활용</span></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="case"><b class="t">'23.1 S호텔 · 부주의</b>고객 168명 마케팅 메일을 수신자 전체 공개 발송<br><span class="result">과태료 · 언론공개</span></div>
+    <div class="case"><b class="t">'23.10 이직 준비 직원 · 고의</b>파일명을 의료비 영수증으로 위장해 개인 메일로 반출<br><span class="result">징계 중 퇴직 · 형사 고소</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑧</span>생성형 AI와 회의</h4>
+  <ul>
+    <li>2023.9 보도: 챗GPT에 회사 정보 입력 사고 <b>3건</b> (소스코드 전체 입력 / 코드 최적화 요청 / 회의 녹음 → 회의록 작성)</li>
+    <li>외부 서버에 저장돼 <b>회수 불가</b>, 학습돼 <b>불특정 다수에 제공</b> 가능</li>
+    <li>사내는 <b>외부 생성형 AI 차단 → 내부 생성형 AI 활용</b></li>
+    <li>회의: 스마트폰 녹음·반출 금지 · 온라인 회의는 <b>Knox Meeting</b> (Zoom·Meet·Teams 지양)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑨</span>사외 근무</h4>
+  <div class="grid g2">
+    <div class="tile"><div class="h">출장</div><div class="s">출장용 PC에도 보안프로그램 필수<br>PC 직접 휴대 (탁송·차량 보관·공공장소 방치 금지)<br>분실 시 <b>부서장 + 보안 담당자</b> 신고</div></div>
+    <div class="tile"><div class="h">재택</div><div class="s"><b>자택에서만</b> (카페·PC방 금지)<br>OS·백신 업데이트 최신화<br>업무 내용 촬영·전송 금지</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑩</span>클린데스크 · ⑪ 입조심·손조심</h4>
+  <div class="grid g3">
+    <div class="tile green"><div class="h">잠그기</div><div class="s">서랍·캐비닛 잠금, 열쇠 방치 X</div></div>
+    <div class="tile green"><div class="h">숨기기</div><div class="s">비밀번호 포스트잇 금지</div></div>
+    <div class="tile green"><div class="h">파쇄</div><div class="s">자료는 사용 후 파쇄</div></div>
+  </div>
+  <p style="margin-top:12px"><b>회사 내용 언급 3원칙</b></p>
+  <ol>
+    <li>업무상 알게 된 회사·고객사·협력사 정보 <b>누설 금지</b> — 한 번의 언급으로 이미지 손상·대규모 손해</li>
+    <li>개인 의견이 <b>회사 의견으로 오인</b>되지 않게 — 논란 소지 개인 의견 게시 금지</li>
+    <li>업무 유관자 외 <b>공유 금지</b> — 관계사 동기도 조심(메신저 각색·재배포)</li>
+  </ol>
+  <p class="note">사례: 외부 식사 자리 대화 유출, 사내 카페 대화로 루머 생성, 동기 단톡방 구조조정 루머, 이직한 선배의 'A제품 성분' 요청</p>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑫</span>마지막 당부</h4>
+  <div class="steps">
+    <div class="step"><div>보안사고 → <b>회사 과징금 + 개인 형사처벌</b> 등 법적 제재</div></div>
+    <div class="step"><div>통제 안 한다고 허용된 게 아님. 사고(징후) 시 <b>부서장 보고 + 보안 부서 즉시 신고</b></div></div>
+    <div class="step"><div>PC·모바일 <b>포렌식 등 사고조사에 적극 협조</b> = 스스로를 보호하는 방법</div></div>
+  </div>
+</div>
+
+<h3 class="sec" id="p1-2">Ⅰ-2. 헷갈리기 쉬운 비교표</h3>
+<div class="card"><h4>숫자 짝짓기</h4><div class="tbl"><table>
+<tr><th>숫자</th><th>무엇</th><th>헷갈리는 짝</th></tr>
+<tr><td>1,348억</td><td>SKT 과징금(부과)</td><td>810억·201억은 '최대 가능'</td></tr>
+<tr><td>180억</td><td>롯데카드 재발급 등 조치</td><td>810억 = 롯데 최대 과징금</td></tr>
+<tr><td>48억</td><td>예스24 해커 지불(추정)</td><td>201억 = 예스24 최대 과징금</td></tr>
+<tr><td>83.5만</td><td>SKT 이탈자</td><td>16만 = 롯데 한 달 해지</td></tr>
+<tr><td>3,370만</td><td>쿠팡 유출 계정</td><td>297만 = 롯데카드 유출</td></tr>
+<tr><td>3.8건</td><td>기업 해킹 하루 평균</td><td>6,447건 = 누적</td></tr>
+<tr><td>25.7%</td><td>장비가 차단한 메일</td><td>74.3% = 수신 / 0.038% = 악성 가능</td></tr>
+<tr><td>168명</td><td>S호텔 전체 공개 메일</td><td>'23.1</td></tr>
+<tr><td>1명 이상</td><td>외부 수신인 → 개인별·비밀참조</td><td>—</td></tr>
+<tr><td>3건</td><td>챗GPT 입력 사고</td><td>2023.9 보도</td></tr>
+</table></div></div>
+<div class="grid g2">
+  <div class="card"><h4>보고·신고 대상</h4><table>
+    <tr><th>상황</th><th>누구에게</th></tr>
+    <tr><td>출장 중 PC 분실</td><td>부서장 + 보안 담당자</td></tr>
+    <tr><td>사고(징후)</td><td>부서장 보고 + 보안 부서</td></tr>
+    <tr><td>외부 첨부 발송</td><td>부서장 승인</td></tr>
+  </table></div>
+  <div class="card"><h4>메일 사고 2건</h4><table>
+    <tr><th></th><th>S호텔</th><th>이직 직원</th></tr>
+    <tr><td>성격</td><td>부주의</td><td>고의</td></tr>
+    <tr><td>결과</td><td>과태료·언론</td><td>퇴직·형사 고소</td></tr>
+    <tr><td>예방</td><td>개인별·비밀참조</td><td>개인메일 금지</td></tr>
+  </table></div>
+</div>
+
+<h3 class="sec" id="p1-3">Ⅰ-3. 예상 문제 <small>누르면 바로 채점돼요</small></h3>
+<div class="quiz" id="quiz1"></div>
+<p class="note">객관식 오답 보기 일부(예: hometex.go.kr, GPS 위치 추적)는 문제용으로 지어낸 것이고 자료에는 없어요.</p>
+
+<h3 class="sec" id="p1-4">Ⅰ-4. 한 장 요약</h3>
+<div class="sum">
+  <div class="row"><b>숫자</b><span>SKT 1,348억(부과) · 롯데 810억 · 예스24 201억(최대 가능) · 이탈 83.5만/16만 · 예스24 4일·48억 · 차단 25.7% · 해킹 하루 3.8건</span></div>
+  <div class="row"><b>5대 자산</b><span>재·물·IT·인·지 — 인적=노하우, 지적=특허, 나 자신도 자산</span></div>
+  <div class="row"><b>영업비밀</b><span>비공개 + 독립된 경제적 가치 · 제5조 이력 수집 동의 · 반출 보안검색(차량 포함)</span></div>
+  <div class="row"><b>보안SW</b><span>V3 백신 · Escort 통제 · Nasca 암호화 · SecuPrint/PrintChaser 출력물</span></div>
+  <div class="row"><b>출입</b><span>스티커 or MDM/EMM · 저장매체·촬영기기 반입 제한 · 훼손 = 보안위규</span></div>
+  <div class="row"><b>메일</b><span>Knox Portal · 개인메일 금지 / 외부 1명↑ 개인별·비밀참조 / 첨부 부서장 승인 · '콘텐츠 사용' 금지</span></div>
+  <div class="row"><b>AI·회의</b><span>외부 AI 차단 → 내부 AI · 녹음 금지 · Knox Meeting</span></div>
+  <div class="row"><b>사외 근무</b><span>출장: 보안SW·직접 휴대·분실 신고 / 재택: 자택만·업데이트·촬영 금지</span></div>
+  <div class="row"><b>클린데스크</b><span>잠그고 · 포스트잇 금지 · 파쇄</span></div>
+  <div class="row"><b>사고 시</b><span>부서장 보고 + 보안 부서 즉시 신고 → 포렌식 협조</span></div>
+</div>
+
+<!-- ================= PART 2 ================= -->
+<div class="part-head" id="p2" style="margin-top:70px"><div class="num">Ⅱ</div><h2>Compliance &amp; Ethics</h2></div>
+
+<h3 class="sec" id="p2-1">Ⅱ-1. 핵심 정리</h3>
+
+<div class="card">
+  <h4><span class="b">①</span>컴플라이언스는 왜 중요한가</h4>
+  <div class="grid g3">
+    <div class="tile blue"><div class="h">법령준수</div></div>
+    <div class="tile blue"><div class="h">내부통제</div></div>
+    <div class="tile blue"><div class="h">윤리경영</div></div>
+  </div>
+  <p style="margin-top:10px">+ 기업윤리를 포괄하는 <b>'Ethics and Compliance Program'</b> · 배경: Global Standard, 기업 기대치 상승<br>
+  오늘날의 Compliance = 법을 지키는 데 그치지 않고 <b>적극적으로 윤리적인 행동</b> · 핵심은 <b>사전 예방</b></p>
+  <p><b>준법경영 미비 리스크 3가지</b></p>
+  <div class="grid g3">
+    <div class="tile red"><div class="h">회사 평판 Risk</div><div class="s">언론 보도로 신뢰 저하</div></div>
+    <div class="tile red"><div class="h">임직원 처벌</div><div class="s">형사처벌·과태료·과징금</div></div>
+    <div class="tile red"><div class="h">기관 제재</div><div class="s">벌금·과징금·인허가·수주 제한</div></div>
+  </div>
+  <p style="margin-top:12px"><b>최근 법률 환경</b></p>
+  <ol>
+    <li>경영 환경이 어려운 지금이 준법 Risk에 취약 — 현장의 성과 유혹</li>
+    <li>경기 불황 → 법 집행 강화 — 세수 확보·자국기업 보호, 거래선 제보 증가</li>
+    <li>기업 평가 기준 변화 — 재무 → 준법·환경·윤리, 이해관계자 전체 고려</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h4><span class="b">②</span>주요 Compliance 이슈 6분야</h4>
+  <div class="grid g3">
+    <div class="tile"><div class="h">공정거래</div><div class="s">담합 금지 · 재판매가격유지 제한 · 불공정거래 금지</div></div>
+    <div class="tile"><div class="h">부패방지</div><div class="s">뇌물제공 금지 · 제3자 활용 부당 지급 금지</div></div>
+    <div class="tile"><div class="h">지식재산권</div><div class="s">영업비밀 · S/W·폰트 불법 사용 금지 · 생성형 AI 주의</div></div>
+    <div class="tile"><div class="h">통상</div><div class="s">전략물자 · 관세·원산지</div></div>
+    <div class="tile"><div class="h">소비자보호</div><div class="s">제품 환경·안전 · 표시·광고 · 개인정보</div></div>
+    <div class="tile"><div class="h">기타</div><div class="s">미공개중요정보 이용 금지 · 공시</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">③</span>공정거래 1 · 담합 (부당한 공동행위)</h4>
+  <p>카르텔. 경쟁을 피하려고 경쟁사와 직·간접으로 <b>가격·생산량·판매지역·거래조건·입찰가격</b> 등을 합의하거나 정보를 교환하는 행위. <span class="warn">민감 정보 교환 자체도 담합 유형</span></p>
+  <div class="grid g2">
+    <div class="tile"><div class="h">성립요건</div><div class="s">명시적 합의(계약·동의서) + <b>묵시적 합의(양해)</b><br>따를 의사 없이 <b>겉으로만 합의해도 성립</b></div></div>
+    <div class="tile"><div class="h">규제</div><div class="s">시정조치 · 과징금 <b>관련 매출액의 20% 한도</b><br>회사 + 직접 관여 임직원 형사처벌 증가</div></div>
+  </div>
+  <div class="case"><b class="t">공정위, 독일 승용차 4개사 기술 담합</b>요소수 원가 부담 → '질소산화물 최대 저감 불필요' 공감대 → 분사량 줄이는 SW 도입 합의. <b>기술 합의를 담합으로 제재한 최초 사례</b><br><span class="result">시정명령 + 과징금 423억</span></div>
+  <p><b>예방 가이드</b> — 경쟁사와 면담·화합·의사 연락 안 하는 것이 최선, 정보는 공개 경로로만</p>
+  <div class="steps">
+    <div class="step"><div>협회·컨퍼런스는 목적·주제·참석자 사전 확인, <b>적법할 때만 참석</b></div></div>
+    <div class="step"><div>정해진 의제만. 문제 논의 시 <b>반대 의견 표명 → 퇴장 → 복귀 후 서면 기록</b></div></div>
+    <div class="step"><div>협회·거래선 등 <b>제3자 통한 경쟁사 민감 정보 요청·수집 금지</b> (가격·비용·공급량·고객·R&amp;D 등)</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">④</span>공정거래 2 · 부당지원행위 (불공정거래행위)</h4>
+  <p>특수관계인·다른 회사에 자금·자산·상품·인력 등을 부당 지원하거나 부당한 거래 단계를 추가. 주로 계열사 간 → '부당 내부거래'</p>
+  <svg viewBox="0 0 640 120" width="100%" role="img" aria-label="통행세 거래 구조">
+    <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3461e0"/></marker></defs>
+    <rect x="10" y="35" width="140" height="50" rx="10" fill="#eaf0ff" stroke="#3461e0"/><text x="80" y="65" text-anchor="middle" font-size="14" font-weight="700">공급 회사</text>
+    <rect x="250" y="35" width="140" height="50" rx="10" fill="#fdecef" stroke="#d1435b"/><text x="320" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#d1435b">특수관계인 회사</text><text x="320" y="76" text-anchor="middle" font-size="12" fill="#d1435b">실질 역할 없음</text>
+    <rect x="490" y="35" width="140" height="50" rx="10" fill="#eaf0ff" stroke="#3461e0"/><text x="560" y="65" text-anchor="middle" font-size="14" font-weight="700">구매 회사</text>
+    <line x1="150" y1="60" x2="245" y2="60" stroke="#3461e0" stroke-width="2.5" marker-end="url(#ar)"/>
+    <line x1="390" y1="60" x2="485" y2="60" stroke="#3461e0" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="320" y="22" text-anchor="middle" font-size="13" fill="#c98a0b" font-weight="700">통행세 💰</text>
+    <text x="320" y="110" text-anchor="middle" font-size="12" fill="#5b6478">직접 거래가 더 유리한데도 중간에 끼워 넣음 = 통행세 거래</text>
+  </svg>
+  <p class="note"><b>사익편취행위 규제</b>(별개): 총수 있는 공시대상기업집단 소속 회사가 특수관계인 또는 특수관계인이 일정 비율 이상 보유한 계열사·자회사에 이익을 주는 행위</p>
+  <div class="case"><b class="t">태광 계열사 사익편취</b>휘슬링락CC 김치 고가 구매(단가·수량 할당, <b>512톤·약 96억</b>) · 총수일가 100% 출자 메르뱅 와인을 명절 선물로(<b>46억</b>) → 총수일가 최소 <b>33억</b> 이익<br><span class="result">과징금 22억 + 법인·총수 고발</span></div>
+  <div class="steps">
+    <div class="step"><div>관행적 계열사 <b>수의계약 금지</b></div></div>
+    <div class="step"><div>거래조건 합리적 검토 + <b>다른 사업자와 비교</b>, 증거 자료(금액 산출) 보관</div></div>
+    <div class="step"><div>수의계약 시 <b>내부거래 심의</b> 등 프로세스 준수</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑤⑥⑦</span>반부패 · FCPA / 청탁금지법</h4>
+  <div class="grid g2">
+    <div class="tile"><div class="h">미국 FCPA</div><div class="s">Foreign Corrupt Practices Act<br>외국 공무원 뇌물·회계 부정 규제<br>미국 기업 + 요건 갖춘 외국 기업</div>
+      <ol style="font-size:13px;margin-top:6px"><li>미국 내 자회사와 함께</li><li>미국 내 에이전시 통해</li><li>미국 은행으로 송금</li><li>미국 영토에서 회의</li><li>미국에서 증권 발행</li></ol></div>
+    <div class="tile"><div class="h">한국 청탁금지법</div><div class="s">부정청탁 및 금품등 수수의 금지에 관한 법률<br><b>2016년 9월 시행</b> · 뇌물죄보다 광범위<br>대상: 공무원, 공공기관·공직유관단체, 언론사, 국공립·사립학교 + 공무수행사인 + 배우자</div>
+      <p class="s" style="margin-top:6px">공직유관단체 = 정부 출자·인사 개입 단체<br>공무수행사인 = 공공기관 의사결정에 참여하는 민간인·기업</p></div>
+  </div>
+  <p style="margin-top:14px"><b>금품 예외 한도</b> (직무수행·사교·의례·부조 목적)</p>
+  <div class="grid g3">
+    <div class="tile blue"><div class="s">음식물</div><div class="big">5<small>만 원</small></div><div class="s">식사·다과·주류·음료 포함</div></div>
+    <div class="tile blue"><div class="s">선물</div><div class="big">5<small>만 원</small></div><div class="s">상품권(기프티콘·관람권) 포함 · 금전·유가증권 제외<br>농수산물·가공품 <b>15만 원</b></div></div>
+    <div class="tile blue"><div class="s">경조사비</div><div class="big">5<small>만 원</small></div><div class="s">결혼·장례만 (생일·돌·집들이·승진·전보 ✗)<br>조화·화환 <b>10만 원</b></div></div>
+  </div>
+  <div class="case" style="border-color:var(--red);background:var(--red-l)"><b class="t">특정 현안 진행 중 → 한도 안이라도 모두 금지</b>공정위 조사, 소방서 점검, 조사자–피조사자, 평가자–피평가자 등</div>
+  <p><b>부패 예방 가이드</b> — 거래 상대방·공직자에게 금품·편의 제공은 원칙적 금지</p>
+  <div class="steps">
+    <div class="step"><div>직접 또는 제3자 통한 금품 <b>제공·제안·약속 금지</b></div></div>
+    <div class="step"><div>공직자 선물·접대·기부·후원은 프로세스 + <b>Compliance팀 검토</b></div></div>
+    <div class="step"><div>중개인·Agent·협력사의 부패도 <b>회사 행위로 간주</b></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑧</span>지식재산권 1 · 영업비밀</h4>
+  <p>공공연히 알려져 있지 않고 독립된 가치 + <b>비밀로 관리된</b> 기술상·경영상 정보</p>
+  <svg viewBox="0 0 640 150" width="100%" role="img" aria-label="Two-way 영업비밀 관리">
+    <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d1435b"/></marker></defs>
+    <rect x="290" y="10" width="60" height="130" rx="6" fill="#e3e7ef"/><text x="320" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#5b6478" transform="rotate(-90 320 80)">회사 경계</text>
+    <line x1="270" y1="45" x2="40" y2="45" stroke="#d1435b" stroke-width="3" marker-end="url(#ar2)"/>
+    <text x="155" y="32" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1f2e">자사 영업비밀 유출</text>
+    <text x="155" y="70" text-anchor="middle" font-size="12" fill="#5b6478">전·현직 직원, 제3자</text>
+    <text x="155" y="88" text-anchor="middle" font-size="12" fill="#5b6478">→ 기술·투자비용 상실, 시장 잠식</text>
+    <line x1="600" y1="105" x2="370" y2="105" stroke="#d1435b" stroke-width="3" marker-end="url(#ar2)"/>
+    <text x="485" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="#1a1f2e">타사 영업비밀 부정유입</text>
+    <text x="485" y="128" text-anchor="middle" font-size="12" fill="#5b6478">경력직 직원, 부주의한 수집</text>
+    <text x="485" y="145" text-anchor="middle" font-size="12" fill="#5b6478">→ 수사·압수수색, 손해배상</text>
+  </svg>
+  <div class="grid g2">
+    <div class="tile"><div class="h">기술 정보</div><div class="s">설계도, 설비·장비, 생산·제조 방법, 연구개발, <b>실패한 실험 데이터</b></div></div>
+    <div class="tile"><div class="h">경영 정보</div><div class="s">재무·경영분석, 경영전략·신규투자·신제품 계획, 마케팅 판매 계획</div></div>
+  </div>
+  <div class="case"><b class="t">ITC, LG화학(현 LG에너지솔루션) 최종 승소</b>'17~'18 전지사업본부 <b>100여 명</b> SK이노 이직 · 지원서에 배터리 프로젝트·핵심 공정 기술 기재 요구 · 문서 대량 다운로드 정황 · 제소 다음 날 <b>사내 메일로 자료 삭제 지시 = 증거인멸</b> · ITC 별도 심리 없이 침해 전부 인정<br><span class="result">SK → LG 2조 원 배상 조건 쟁송 취하 합의</span></div>
+  <p class="warn">경력 입사 후 이전 직장 영업비밀을 PC에 보관하거나 업무에 활용 금지</p>
+  <div class="steps">
+    <div class="step"><div>공개 범위 내 적법 경로로 수집, 적법 자료라도 <b>반드시 출처 표시</b></div></div>
+    <div class="step"><div>거래선·협력사 통한 수집 시 영업비밀 여부·입수 경로·비밀유지의무 확인</div></div>
+    <div class="step"><div>NDA 의무 이행, <b>업무상 필수 관련자에게만</b> 공유</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑨</span>지식재산권 2 · 생성형 AI</h4>
+  <div class="grid g5">
+    <div class="tile red"><div class="h" style="font-size:14px">저작권 침해</div></div>
+    <div class="tile red"><div class="h" style="font-size:14px">개인정보 유출</div></div>
+    <div class="tile red"><div class="h" style="font-size:14px">허위 조작 정보</div></div>
+    <div class="tile red"><div class="h" style="font-size:14px">사회적 편견</div></div>
+    <div class="tile red"><div class="h" style="font-size:14px">딥페이크 오남용</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="tile"><div class="h">개발 시 · 3가지</div><div class="s">① 학습 데이터 활용 검토 프로세스 준수<br>② 결과물 지속 점검·수정<br>③ 학습 데이터의 저작권·개인정보 침해 유의</div></div>
+    <div class="tile"><div class="h">사용 시 · 2가지</div><div class="s">① 결과물 검증 후 이용<br>② 영업비밀·저작권 침해, 부적절 내용 입력 금지</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑩</span>자본시장 · 미공개중요정보</h4>
+  <p>자본시장법(투자자 보호): 임직원 <b>미공개중요정보 이용 금지</b> · 공시자료 <b>허위기재 금지</b></p>
+  <svg viewBox="0 0 660 130" width="100%" role="img" aria-label="한미약품 정보 전달 흐름">
+    <defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6478"/></marker></defs>
+    <g font-size="12" text-anchor="middle">
+      <rect x="5" y="40" width="96" height="50" rx="10" fill="#1a1f2e"/><text x="53" y="62" fill="#fff" font-weight="700">내부자</text><text x="53" y="79" fill="#cfd5e4">한미약품 갑</text>
+      <rect x="125" y="40" width="100" height="50" rx="10" fill="#d1435b"/><text x="175" y="62" fill="#fff" font-weight="700">1차 수령자</text><text x="175" y="79" fill="#fff">을 · 실형</text>
+      <rect x="250" y="40" width="88" height="50" rx="10" fill="#fdecef" stroke="#d1435b"/><text x="294" y="69" fill="#d1435b" font-weight="700">2차</text>
+      <rect x="355" y="40" width="88" height="50" rx="10" fill="#fdecef" stroke="#d1435b"/><text x="399" y="69" fill="#d1435b" font-weight="700">3차</text>
+      <rect x="460" y="40" width="88" height="50" rx="10" fill="#fdecef" stroke="#d1435b"/><text x="504" y="69" fill="#d1435b" font-weight="700">4차</text>
+      <rect x="565" y="40" width="88" height="50" rx="10" fill="#fdecef" stroke="#d1435b"/><text x="609" y="69" fill="#d1435b" font-weight="700">5차</text>
+    </g>
+    <g stroke="#5b6478" stroke-width="2" marker-end="url(#ar3)">
+      <line x1="101" y1="65" x2="121" y2="65"/><line x1="225" y1="65" x2="246" y2="65"/><line x1="338" y1="65" x2="351" y2="65"/><line x1="443" y1="65" x2="456" y2="65"/><line x1="548" y1="65" x2="561" y2="65"/>
+    </g>
+    <text x="330" y="22" text-anchor="middle" font-size="13" font-weight="700">신약 수출 계약 해지(미공개) · 공시 후 주가 62만 → 42만 원</text>
+    <text x="330" y="118" text-anchor="middle" font-size="12" fill="#d1435b" font-weight="700">손실 회피 14명 과징금 · 2차·다차 수령자도 처벌</text>
+  </svg>
+  <div class="steps">
+    <div class="step"><div>미공개중요정보로 주식 거래, <b>친인척 등 제3자에게 알려주는 것</b>도 금지</div></div>
+    <div class="step"><div>계열사·피인수회사·협력사 정보로 그 회사 주식 거래 금지 (<b>협의 중인 회사도 협력사</b>)</div></div>
+    <div class="step"><div><b>6개월 이내</b> 매매 차익 → 내부정보 이용 여부와 무관하게 <b>회사에 반환</b></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑪</span>전략물자</h4>
+  <p>허가 없이 수출하면 우려 국가·테러단체의 군사력 향상 · <b>약 1,600여 개</b> 품목 지정 (IC칩, 계측기, 네트워크 장비, 밸브, 펌프)</p>
+  <div class="grid g5">
+    <div class="tile blue"><div class="s">재래식 무기</div><div class="h">WA</div></div>
+    <div class="tile blue"><div class="s">생화학 무기</div><div class="h">AG</div></div>
+    <div class="tile blue"><div class="s">핵무기</div><div class="h">NSG</div></div>
+    <div class="tile blue"><div class="s">미사일</div><div class="h">MTCR</div></div>
+    <div class="tile"><div class="s">공통</div><div class="h">안보리결의 1540호</div></div>
+  </div>
+  <p style="margin-top:14px"><b>수출 허가 확인 순서</b></p>
+  <svg viewBox="0 0 640 270" width="100%" role="img" aria-label="전략물자 수출 허가 절차">
+    <defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3461e0"/></marker></defs>
+    <g font-size="13" text-anchor="middle">
+      <rect x="20" y="10" width="250" height="46" rx="10" fill="#eaf0ff" stroke="#3461e0"/><text x="145" y="38" font-weight="700">① 전략물자 여부 확인</text>
+      <rect x="20" y="90" width="250" height="46" rx="10" fill="#eaf0ff" stroke="#3461e0"/><text x="145" y="118" font-weight="700">② 상황허가 대상 확인</text>
+      <rect x="20" y="170" width="250" height="46" rx="10" fill="#eaf0ff" stroke="#3461e0"/><text x="145" y="198" font-weight="700">③ 우려 거래자 목록 확인</text>
+      <rect x="40" y="232" width="210" height="34" rx="17" fill="#e6f6ef" stroke="#1f9d6b"/><text x="145" y="254" font-weight="700" fill="#1f9d6b">미등재 → 허가 없이 수출 가능</text>
+      <rect x="370" y="10" width="250" height="46" rx="10" fill="#fdecef" stroke="#d1435b"/><text x="495" y="38" font-weight="700" fill="#d1435b">해당 → 수출 허가 필요</text>
+      <rect x="370" y="84" width="250" height="58" rx="10" fill="#fdecef" stroke="#d1435b"/><text x="495" y="108" font-weight="700" fill="#d1435b">의심 징후 → 상황허가 필요</text><text x="495" y="127" font-size="11" fill="#d1435b">러시아 등 우려 국가와 대상 품목 거래</text>
+      <rect x="370" y="164" width="250" height="58" rx="10" fill="#fdecef" stroke="#d1435b"/><text x="495" y="188" font-weight="700" fill="#d1435b">등재 → 상황허가 필요</text><text x="495" y="207" font-size="11" fill="#d1435b">(일부 우려거래자) 거래 주의</text>
+    </g>
+    <g stroke="#3461e0" stroke-width="2" marker-end="url(#ar4)">
+      <line x1="145" y1="56" x2="145" y2="86"/><line x1="145" y1="136" x2="145" y2="166"/><line x1="145" y1="216" x2="145" y2="229"/>
+      <line x1="270" y1="33" x2="366" y2="33"/><line x1="270" y1="113" x2="366" y2="113"/><line x1="270" y1="193" x2="366" y2="193"/>
+    </g>
+    <g font-size="11" fill="#5b6478"><text x="152" y="76">비해당</text><text x="152" y="156">해당 없음</text></g>
+  </svg>
+  <p class="note">전략물자 수출통제(또는 수출입) 담당 인력에게 문의해 안내받기를 권장</p>
+</div>
+
+<div class="card">
+  <h4><span class="b">⑫</span>Compliance Program</h4>
+  <div class="grid g2" style="align-items:center">
+    <div style="text-align:center">
+      <svg viewBox="0 0 220 220" width="210" height="210" role="img" aria-label="삼성 Compliance Program">
+        <path d="M110 110 L110 10 A100 100 0 0 1 196.6 160 Z" fill="#4a6fe0"/>
+        <path d="M110 110 L196.6 160 A100 100 0 0 1 23.4 160 Z" fill="#2b8a96"/>
+        <path d="M110 110 L23.4 160 A100 100 0 0 1 110 10 Z" fill="#3a3fe6"/>
+        <circle cx="110" cy="110" r="38" fill="#fff"/>
+        <text x="110" y="106" text-anchor="middle" font-size="11" fill="#1a1f2e" font-weight="700">위험</text><text x="110" y="122" text-anchor="middle" font-size="11" fill="#1a1f2e" font-weight="700">최소화</text>
+        <g fill="#fff" font-weight="800" text-anchor="middle"><text x="62" y="75" font-size="14">Prevent</text><text x="62" y="91" font-size="11">예방</text>
+        <text x="160" y="75" font-size="14">Detect</text><text x="160" y="91" font-size="11">모니터링</text>
+        <text x="110" y="182" font-size="14">Respond</text><text x="110" y="198" font-size="11">사후관리</text></g>
+      </svg>
+    </div>
+    <div>
+      <p><b>미국 연방양형기준 제8장</b> — 효과적인 준법감시 프로그램 보유·실행 시 기업 형사책임 감면</p>
+      <p><b>미국 법무부(DOJ) 평가지침</b> — 검찰이 Compliance Program 평가 시 고려 요소</p>
+      <p><b>삼성</b> — Prevent · Detect · Respond로 법규 위반 위험 최소화. 회사와 임직원 모두 보호</p>
+    </div>
+  </div>
+  <div class="note">준법은 지속 가능한 사업의 최선의 방안 · 과거 용인된 행위도 이제는 위법일 수 있음 · <b>위법 행위 감지 시 즉시 Compliance팀에</b></div>
+</div>
+
+<h3 class="sec" id="p2-2">Ⅱ-2. 헷갈리기 쉬운 비교표</h3>
+<div class="card"><h4>숫자 짝짓기</h4><div class="tbl"><table>
+<tr><th>숫자</th><th>무엇</th></tr>
+<tr><td>20%</td><td>담합 과징금 한도(관련 매출액)</td></tr>
+<tr><td>423억 · 4개사</td><td>독일차 기술 담합 과징금</td></tr>
+<tr><td>22억</td><td>태광 사익편취 과징금(+고발)</td></tr>
+<tr><td>512톤·96억 / 46억 / 33억</td><td>태광 김치 / 와인 / 총수일가 이익</td></tr>
+<tr><td>2016년 9월</td><td>청탁금지법 시행</td></tr>
+<tr><td>5만 / 15만 / 10만</td><td>음식물·선물·경조사비 / 농수산물 / 조화·화환</td></tr>
+<tr><td>5가지</td><td>FCPA 외국 기업 적용 요건</td></tr>
+<tr><td>100여 명 · 2조 원</td><td>LG→SK 이직 인원 · 합의 배상금</td></tr>
+<tr><td>14명 · 62만→42만</td><td>한미약품 과징금 대상 · 주가</td></tr>
+<tr><td>6개월</td><td>단기매매 차익 반환 기준</td></tr>
+<tr><td>약 1,600여 개</td><td>전략물자 품목</td></tr>
+<tr><td>제8장 / 제1540호</td><td>미국 연방양형기준 / 안보리결의</td></tr>
+</table></div></div>
+<div class="grid g2">
+  <div class="card"><h4>담합 vs 부당지원</h4><table>
+    <tr><th></th><th>담합</th><th>부당지원</th></tr>
+    <tr><td>분류</td><td>부당한 공동행위</td><td>불공정거래행위</td></tr>
+    <tr><td>상대</td><td>경쟁사</td><td>특수관계인·계열사</td></tr>
+    <tr><td>사례</td><td>독일차 423억</td><td>태광 22억</td></tr>
+  </table></div>
+  <div class="card"><h4>FCPA vs 청탁금지법</h4><table>
+    <tr><th></th><th>FCPA</th><th>청탁금지법</th></tr>
+    <tr><td>대상</td><td>미국+요건 외국 기업</td><td>공직자 등+배우자</td></tr>
+    <tr><td>규제</td><td>외국 공무원 뇌물·회계 부정</td><td>부정청탁·금품 수수</td></tr>
+  </table></div>
+  <div class="card"><h4>청탁금지법 함정</h4><table>
+    <tr><td>상품권</td><td>선물에 <b>포함</b></td></tr>
+    <tr><td>금전·유가증권</td><td>선물에서 <b>제외</b></td></tr>
+    <tr><td>승진·생일·돌</td><td>경조사 <b>아님</b></td></tr>
+    <tr><td>특정 현안 중</td><td>한도 안이라도 <b>금지</b></td></tr>
+  </table></div>
+  <div class="card"><h4>신고·검토 (두 과목)</h4><table>
+    <tr><td>공직자 접대 등</td><td>Compliance팀 검토</td></tr>
+    <tr><td>위법 행위 감지</td><td>즉시 Compliance팀</td></tr>
+    <tr><td>전략물자 수출</td><td>수출통제 담당</td></tr>
+    <tr><td>정보보호 사고</td><td>부서장 + 보안 부서</td></tr>
+  </table></div>
+</div>
+
+<h3 class="sec" id="p2-3">Ⅱ-3. 예상 문제 <small>누르면 바로 채점돼요</small></h3>
+<div class="quiz" id="quiz2"></div>
+<p class="note">객관식 오답 보기 일부(예: 주가 상한 제한, 채용 인원, 전력 사용량 증가, Report)는 문제용으로 지어낸 것이고 자료에는 없어요.</p>
+
+<h3 class="sec" id="p2-4">Ⅱ-4. 한 장 요약</h3>
+<div class="sum">
+  <div class="row"><b>Compliance</b><span>법령준수 + 내부통제 + 윤리경영 · 사전 예방 · 리스크: 평판 / 임직원 처벌 / 기관 제재</span></div>
+  <div class="row"><b>담합</b><span>묵시적·겉으로만 합의·정보 교환도 해당 · 20% 한도 · 독일차 423억 · 반대 → 퇴장 → 서면 기록</span></div>
+  <div class="row"><b>부당지원</b><span>통행세 거래 · 태광 22억+고발 · 비교 → 증거 보관 → 내부거래 심의</span></div>
+  <div class="row"><b>반부패</b><span>FCPA 요건 5 · 청탁금지법 2016.9 · 5/5/5만, 농수산 15만, 화환 10만 · 특정 현안 시 전부 금지</span></div>
+  <div class="row"><b>영업비밀</b><span>Two-way · 이전 직장 자료 금지 · 출처 표시 · NDA · LG–SK 2조</span></div>
+  <div class="row"><b>생성형 AI</b><span>이슈 5 · 개발 3 · 사용 2(검증, 입력 금지)</span></div>
+  <div class="row"><b>미공개정보</b><span>다차 수령자도 처벌 · 한미약품 14명 · 협의 중 회사도 협력사 · 6개월 차익 반환</span></div>
+  <div class="row"><b>전략물자</b><span>1,600여 품목 · WA/AG/NSG/MTCR · 여부 → 상황허가 → 우려거래자 → 수출</span></div>
+  <div class="row"><b>Program</b><span>제8장 형사책임 감면 · Prevent·Detect·Respond · 위법 감지 시 즉시 Compliance팀</span></div>
+</div>
+
+</main>
+
+<footer>정책골든벨 대비 학습 노트 · 교육자료 기준 정리 · 2026.12</footer>
+
+<script>
+const Q1 = {
+ox: [
+ ["SKT 과징금 1,348억은 '최대 부과 가능' 금액이다.","X","이미 부과된 역대 최대 과징금이에요."],
+ ["영업비밀은 공공연히 알려져 있지 않고 독립된 경제적 가치를 가진 정보다.","O",""],
+ ["업무 관련 제3자에게서 알게 된 정보는 영업비밀에 포함되지 않는다.","X","포함돼요."],
+ ["비밀유지계약서상 반출 자산 보안검색에는 차량도 포함된다.","O",""],
+ ["MDM/EMM을 설치하면 입문 시 카메라가 자동 차단된다.","O",""],
+ ["전자사전과 게임기는 저장매체가 아니라 반입할 수 있다.","X","E-Book·PDA·게임기·전자사전도 반입 제한이에요."],
+ ["보안봉투나 보안스티커를 훼손하면 보안위규다.","O",""],
+ ["Nasca는 Wi-Fi·USB를 제어하는 PC통제 프로그램이다.","X","Nasca는 문서 암호화, PC통제는 Escort예요."],
+ ["2025년 외부 유입 메일의 74.3%가 보안장비에서 차단됐다.","X","차단 25.7%, 수신 74.3%예요."],
+ ["문서 첨부 메일에서 '콘텐츠 사용'을 눌러야 내용이 보이면 눌러도 된다.","X","'콘텐츠 사용' 클릭 금지예요."],
+ ["외부 수신인이 1명이라도 있으면 개인별 발신이나 비밀참조로 보낸다.","O",""],
+ ["외부로 첨부파일을 보낼 때는 부서장 승인을 받아야 한다.","O",""],
+ ["사내 온라인 회의는 Knox Meeting을 쓴다.","O",""],
+ ["재택근무는 조용한 카페에서 해도 된다.","X","자택에서만 가능해요."],
+ ["관계사 동기와는 업무 정보를 공유해도 된다.","X","관계사 동기에게도 조심해야 해요."],
+ ["회사가 통제하지 않는 행위는 허용된 것으로 본다.","X","오해예요. 애매하면 문의하세요."],
+ ["출장 중 PC를 잃어버리면 부서장과 보안 담당자에게 신고한다.","O",""]
+],
+mc: [
+ ["5대 자산이 아닌 것은?",["재무","물적","법적","지적"],2,"재무·물적·IT·인적·지적이에요."],
+ ["'기술·노하우·업무경험·지식'이 해당하는 자산은?",["IT","인적","지적","물적"],1,""],
+ ["문서 암호화 프로그램은?",["V3","Escort","Nasca","SecuPrint"],2,""],
+ ["인쇄물 무단 반출을 탐지·추적하는 프로그램은?",["PrintChaser","V3","Escort","Nasca"],0,""],
+ ["국세청의 정상 도메인은?",["homtext.go.kr","hometax.go.kr","hometex.go.kr","homtax.go.kr"],1,"사칭 사례는 homtext.go.kr이었어요."],
+ ["2025년 보안장비가 차단한 외부 메일 비율은?",["0.038%","25.7%","39%","74.3%"],1,""],
+ ["비밀유지계약서 제5조 이력 수집 목적이 아닌 것은?",["영업비밀 보호·유출 방지","정보통신망 운영·유지","자산 오남용 차단","임직원 근태 평가"],3,""],
+ ["MDM/EMM 통제 항목이 아닌 것은?",["테더링","PC 연결","카메라 촬영","GPS 위치 추적"],3,"통제 항목은 테더링·PC연결·카메라·저장장치예요."],
+ ["예스24가 랜섬웨어로 서비스가 마비된 기간은?",["1일","4일","7일","16일"],1,""],
+ ["외부 메일 발신 3원칙이 아닌 것은?",["개인메일 사용 금지","외부 수신인 있으면 개인별·비밀참조","첨부는 부서장 승인 후","발신 전 보안 담당자 사전 신고"],3,""],
+ ["2023년 챗GPT 입력 사고 3건에 없는 것은?",["소스코드 전체 입력","코드 최적화 요청","회의 녹음으로 회의록 작성","고객 명단 번역"],3,""],
+ ["이직 준비 직원이 파일명을 무엇으로 위장했나?",["이력서","의료비 영수증","세금계산서","택배 송장"],1,""],
+ ["보안사고·징후 발생 시 올바른 행동은?",["혼자 해결 후 보고","동기 단톡방에 공유","부서장 보고 + 보안 부서 즉시 신고","다음 정기 점검 때 보고"],2,""],
+ ["소속을 밝히고 쓴 글과 관련된 원칙은?",["개인 의견이 회사 의견으로 오인되지 않게 주의","업무 유관자에게만 공유","부서장 승인 후 게시","익명으로만 게시"],0,""]
+]};
+const Q2 = {
+ox: [
+ ["오늘날의 Compliance는 법을 지키는 데 그치지 않고 적극적으로 윤리적 행동을 하는 것이다.","O",""],
+ ["준법경영 미비 시 기관 제재에는 인·허가 및 수주 제한이 포함된다.","O",""],
+ ["담합은 계약서 같은 명시적 합의가 있을 때만 성립한다.","X","묵시적 합의(양해)도 포함돼요."],
+ ["따를 생각 없이 겉으로만 합의해도 담합이 성립한다.","O",""],
+ ["경쟁사와 민감한 정보를 교환하기만 해도 담합 유형에 해당할 수 있다.","O",""],
+ ["담합 과징금은 관련 매출액의 10% 한도에서 부과된다.","X","20% 한도예요."],
+ ["독일 승용차 사례는 기술 합의를 담합으로 제재한 최초 사례다.","O",""],
+ ["문제 소지 논의가 나오면 반대 의견을 밝히고 떠난 뒤 서면으로 기록한다.","O",""],
+ ["실질 역할 없는 회사를 거래 중간에 끼워 넣는 것을 '통행세 거래'라고 한다.","O",""],
+ ["계열사와는 관행적으로 수의계약해도 문제없다.","X","합리적 검토 없는 관행적 수의계약은 금지예요."],
+ ["FCPA는 미국 기업에만 적용된다.","X","요건을 갖춘 외국 기업에도 적용돼요."],
+ ["청탁금지법 대상에는 언론사 임직원과 사립학교 교직원도 포함된다.","O",""],
+ ["커피 기프티콘은 상품권이라 선물에서 제외된다.","X","상품권은 선물에 포함돼요."],
+ ["승진 축하금은 경조사비 5만 원 한도 안에서 줄 수 있다.","X","승진은 경조사가 아니에요."],
+ ["특정 현안이 진행 중이면 5만 원 이하 식사도 제공할 수 없다.","O",""],
+ ["중개인이나 Agent의 부패 행위는 회사의 행위로 간주된다.","O",""],
+ ["적법하게 수집한 시장조사 자료는 출처를 표시하지 않아도 된다.","X","반드시 출처를 표시해야 해요."],
+ ["1차 정보수령자만 처벌되고 2차 이후는 처벌되지 않는다.","X","2차·다차 수령자도 처벌돼요."],
+ ["6개월 이내 매매 차익은 내부정보 이용 여부와 관계없이 회사에 반환한다.","O",""],
+ ["전략물자에 해당하지 않으면 모든 거래가 허가 없이 수출 가능하다.","X","상황허가 대상과 우려거래자 목록도 확인해야 해요."]
+],
+mc: [
+ ["준법경영 미비 리스크 3가지가 아닌 것은?",["회사 평판 Risk","임직원 처벌","기관 제재","주가 상한 제한"],3,""],
+ ["'전략물자 규정 준수'가 속한 분야는?",["공정거래","통상","소비자보호","부패방지"],1,""],
+ ["자료에 나온 담합 합의 대상이 아닌 것은?",["판매지역","입찰가격","거래조건","채용 인원"],3,""],
+ ["독일 승용차 기술 담합 과징금은?",["22억 원","96억 원","423억 원","2조 원"],2,""],
+ ["태광 사례의 총수일가 100% 출자 와인 회사는?",["휘슬링락CC","메르뱅","한미사이언스","태광산업"],1,""],
+ ["태광 사례 공정위 조치는?",["과징금 22억 + 법인·총수 고발","과징금 423억","시정명령만","과징금 46억"],0,""],
+ ["사익편취행위 규제 대상 회사는?",["모든 중소기업","총수 있는 공시대상기업집단 소속 회사","외국 기업","공공기관"],1,""],
+ ["FCPA 외국 기업 적용 요건이 아닌 것은?",["미국 은행으로 뇌물 송금","미국에서 증권 발행","미국 영토에서 회의","미국 제품 구매"],3,""],
+ ["청탁금지법 시행 시점은?",["2014년 9월","2016년 9월","2018년 9월","2020년 9월"],1,""],
+ ["농수산물·가공품 선물 한도는?",["5만 원","10만 원","15만 원","20만 원"],2,""],
+ ["조화·화환 한도는?",["5만 원","10만 원","15만 원","제한 없음"],1,""],
+ ["'공무수행사인'의 뜻은?",["정부 출자 단체","공공기관 의사결정에 참여하는 민간인·기업","퇴직 공무원","공무원 배우자"],1,""],
+ ["LG–SK 영업비밀 분쟁 합의 배상금은?",["2천억 원","1조 원","2조 원","3조 원"],2,""],
+ ["영업비밀 '기술 정보'가 아닌 것은?",["제품 설계도","실패한 실험 데이터","마케팅 판매 계획","생산·제조 방법"],2,"마케팅 판매 계획은 경영 정보예요."],
+ ["생성형 AI 이슈로 자료에 없는 것은?",["저작권 침해","딥페이크 오남용","사회적 편견 내포","전력 사용량 증가"],3,""],
+ ["생화학 무기 관련 수출통제 체제는?",["WA","AG","NSG","MTCR"],1,""],
+ ["삼성 Compliance Program 3요소가 아닌 것은?",["Prevent","Detect","Respond","Report"],3,""],
+ ["효과적 준법감시 프로그램 시 기업 형사책임을 감면하는 미국 연방양형기준 장은?",["제5장","제8장","제10장","제1540장"],1,""]
+]};
+
+function build(id, Q){
+  const root=document.getElementById(id);
+  const total=Q.ox.length+Q.mc.length;
+  let done=0, right=0;
+  const sb=document.createElement('div'); sb.className='score';
+  sb.innerHTML=`<span>정답 <b class="r">0</b> / 푼 문제 <b class="d">0</b> / 전체 ${total}</span><button>다시 풀기</button>`;
+  root.appendChild(sb);
+  const upd=()=>{sb.querySelector('.r').textContent=right;sb.querySelector('.d').textContent=done;};
+  const head=t=>{const h=document.createElement('h4');h.textContent=t;h.style.margin='18px 0 6px';root.appendChild(h);};
+  const mk=(n,text,opts,ans,exp,isOX)=>{
+    const q=document.createElement('div');q.className='q';
+    q.innerHTML=`<div class="qt"><b>${n}</b>${text}</div>`;
+    const o=document.createElement('div');o.className='opts'+(isOX?' ox':'');
+    const e=document.createElement('div');e.className='exp';
+    opts.forEach((t,i)=>{const b=document.createElement('button');b.textContent=isOX?t:`${'①②③④'[i]} ${t}`;
+      b.onclick=()=>{done++; const ok=i===ans; if(ok)right++;
+        [...o.children].forEach((x,j)=>{x.disabled=true; if(j===ans)x.classList.add('ok');});
+        if(!ok)b.classList.add('ng');
+        e.innerHTML=(ok?'<b style="color:var(--green)">정답!</b> ':'<b style="color:var(--red)">오답</b> 정답은 '+(isOX?opts[ans]:'①②③④'[ans])+'. ')+(exp||'');
+        e.classList.add('show'); upd();};
+      o.appendChild(b);});
+    q.appendChild(o);q.appendChild(e);root.appendChild(q);
+  };
+  head('OX');
+  Q.ox.forEach((x,i)=>mk(i+1,x[0],['O','X'],x[1]==='O'?0:1,x[2],true));
+  head('객관식');
+  Q.mc.forEach((x,i)=>mk(i+1,x[0],x[1],x[2],x[3],false));
+  sb.querySelector('button').onclick=()=>{root.innerHTML='';build(id,Q);};
+}
+build('quiz1',Q1); build('quiz2',Q2);
+</script>
+</body>
+</html>
