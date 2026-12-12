@@ -98,6 +98,14 @@ th{background:var(--blue-l);color:var(--blue-d);font-weight:700}
 .score{position:sticky;top:58px;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:14px}
 .score button{font:inherit;font-size:13px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
 
+.sa{display:flex;gap:8px;flex-wrap:wrap}
+.sa input{flex:1 1 180px;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#f8f9fc}
+.sa input:focus{outline:2px solid var(--blue);background:#fff}
+.sa input.ok{border-color:var(--green);background:var(--green-l)}
+.sa input.ng{border-color:var(--red);background:var(--red-l)}
+.sa button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;background:#fff}
+.sa button.go{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+.sa button:disabled{opacity:.5;cursor:default}
 /* summary */
 .sum{background:linear-gradient(180deg,#fff, #f4f7ff);border:2px solid var(--blue);border-radius:var(--r);padding:18px}
 .sum .row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed #d5ddf0}
@@ -321,9 +329,9 @@ footer{padding:40px 0 60px;color:var(--sub);font-size:13px;text-align:center}
   </table></div>
 </div>
 
-<h3 class="sec" id="p1-3">Ⅰ-3. 예상 문제 <small>누르면 바로 채점돼요</small></h3>
+<h3 class="sec" id="p1-3">Ⅰ-3. 예상 문제 <small>열 때마다 문제은행에서 무작위 출제</small></h3>
 <div class="quiz" id="quiz1"></div>
-<p class="note">객관식 오답 보기 일부(예: hometex.go.kr, GPS 위치 추적)는 문제용으로 지어낸 것이고 자료에는 없어요.</p>
+<p class="note">객관식 오답 보기 일부(예: hometex.go.kr, GPS 위치 추적, 도서관, 모니터 끄기)는 문제용으로 지어낸 것이고 자료에는 없어요.</p>
 
 <h3 class="sec" id="p1-4">Ⅰ-4. 한 장 요약</h3>
 <div class="sum">
@@ -606,9 +614,9 @@ footer{padding:40px 0 60px;color:var(--sub);font-size:13px;text-align:center}
   </table></div>
 </div>
 
-<h3 class="sec" id="p2-3">Ⅱ-3. 예상 문제 <small>누르면 바로 채점돼요</small></h3>
+<h3 class="sec" id="p2-3">Ⅱ-3. 예상 문제 <small>열 때마다 문제은행에서 무작위 출제</small></h3>
 <div class="quiz" id="quiz2"></div>
-<p class="note">객관식 오답 보기 일부(예: 주가 상한 제한, 채용 인원, 전력 사용량 증가, Report)는 문제용으로 지어낸 것이고 자료에는 없어요.</p>
+<p class="note">객관식 오답 보기 일부(예: 주가 상한 제한, 채용 인원, 전력 사용량 증가, Report, 일상적인 업무 협의)는 문제용으로 지어낸 것이고 자료에는 없어요.</p>
 
 <h3 class="sec" id="p2-4">Ⅱ-4. 한 장 요약</h3>
 <div class="sum">
@@ -628,9 +636,14 @@ footer{padding:40px 0 60px;color:var(--sub);font-size:13px;text-align:center}
 <footer>정책골든벨 대비 학습 노트 · 교육자료 기준 정리 · 2026.12</footer>
 
 <script>
-const Q1 = {
+/* ===== 문제은행 =====
+   ox: [문제, 'O'|'X', 해설]
+   mc: [문제, [보기 4개], 정답 인덱스, 해설]
+   sa: [문제, [인정 답안들], 표시할 정답, 해설]  */
+const BANK = {
+quiz1: {
 ox: [
- ["SKT 과징금 1,348억은 '최대 부과 가능' 금액이다.","X","이미 부과된 역대 최대 과징금이에요."],
+ ["SKT 과징금 1,348억은 '최대 부과 가능' 금액이다.","X","이미 부과된 역대 최대 과징금이에요. 810억·201억이 '최대 가능'이에요."],
  ["영업비밀은 공공연히 알려져 있지 않고 독립된 경제적 가치를 가진 정보다.","O",""],
  ["업무 관련 제3자에게서 알게 된 정보는 영업비밀에 포함되지 않는다.","X","포함돼요."],
  ["비밀유지계약서상 반출 자산 보안검색에는 차량도 포함된다.","O",""],
@@ -646,7 +659,30 @@ ox: [
  ["재택근무는 조용한 카페에서 해도 된다.","X","자택에서만 가능해요."],
  ["관계사 동기와는 업무 정보를 공유해도 된다.","X","관계사 동기에게도 조심해야 해요."],
  ["회사가 통제하지 않는 행위는 허용된 것으로 본다.","X","오해예요. 애매하면 문의하세요."],
- ["출장 중 PC를 잃어버리면 부서장과 보안 담당자에게 신고한다.","O",""]
+ ["출장 중 PC를 잃어버리면 부서장과 보안 담당자에게 신고한다.","O",""],
+ ["쿠팡의 유출 계정은 3,370만 개다.","O",""],
+ ["롯데카드는 해킹 이후 한 달 동안 16만 명이 해지했다.","O",""],
+ ["예스24는 복구를 위해 해커에게 48억 원을 지불한 것으로 추정된다.","O",""],
+ ["기업 해킹은 하루 평균 3.8건꼴로 발생했다.","O",""],
+ ["5대 자산 중 '인적' 자산에는 특허와 저작권이 포함된다.","X","특허·저작권은 '지적' 자산이에요."],
+ ["업무 중 작성한 회의록과 메일도 회사 자산이다.","O","나 자신까지 회사의 중요한 자산이에요."],
+ ["사내에서는 카카오톡을 업무용 메신저로 써도 된다.","X","회사가 제공하는 업무용 메신저만 써요."],
+ ["MDM/EMM의 통제 항목에는 테더링이 포함된다.","O","테더링·PC연결·카메라·저장장치예요."],
+ ["블랙박스는 촬영기기 반입 제한 대상이다.","O",""],
+ ["Escort는 백신 프로그램이다.","X","백신은 V3, Escort는 PC통제예요."],
+ ["삼성 전 관계사는 Knox Portal을 공통 메일시스템으로 쓴다.","O",""],
+ ["국세청 사칭 메일의 가짜 도메인은 homtext.go.kr이었다.","O","정상은 hometax.go.kr이에요."],
+ ["스크립트 첨부 악성메일은 세금계산서나 택배 배송조회로 위장한다.","O",""],
+ ["S호텔 메일 사례는 고의적인 정보 유출 사례다.","X","담당자 실수, 즉 부주의 사례예요."],
+ ["이직 준비 직원 사례의 결과는 과태료 부과였다.","X","징계 중 퇴직, 형사 고소예요. 과태료는 S호텔 사례예요."],
+ ["챗GPT에 입력한 데이터는 나중에 요청하면 회수할 수 있다.","X","외부 서버에 저장돼 회수가 불가능해요."],
+ ["회의 내용은 스마트폰으로 녹음해 정리해도 된다.","X","스마트폰 녹음·반출 금지예요."],
+ ["업무용 PC를 차량에 보관해도 된다.","X","탁송·차량 보관·공공장소 방치 금지예요."],
+ ["재택근무 시 OS·백신 등 보안 업데이트를 최신으로 유지해야 한다.","O",""],
+ ["서랍 열쇠는 서랍에 꽂아 두어도 된다.","X","잠그고 열쇠는 방치하지 않아요."],
+ ["사내 자료는 대외비이므로 외부 저장소 접속·업로드가 차단된다.","O",""],
+ ["출장용 PC에는 보안 프로그램을 설치하지 않아도 된다.","X","출장용 PC에도 필수예요."],
+ ["사고 발생 시 포렌식 조사에 협조하는 것은 임직원 스스로를 보호하는 방법이다.","O",""]
 ],
 mc: [
  ["5대 자산이 아닌 것은?",["재무","물적","법적","지적"],2,"재무·물적·IT·인적·지적이에요."],
@@ -656,15 +692,55 @@ mc: [
  ["국세청의 정상 도메인은?",["homtext.go.kr","hometax.go.kr","hometex.go.kr","homtax.go.kr"],1,"사칭 사례는 homtext.go.kr이었어요."],
  ["2025년 보안장비가 차단한 외부 메일 비율은?",["0.038%","25.7%","39%","74.3%"],1,""],
  ["비밀유지계약서 제5조 이력 수집 목적이 아닌 것은?",["영업비밀 보호·유출 방지","정보통신망 운영·유지","자산 오남용 차단","임직원 근태 평가"],3,""],
- ["MDM/EMM 통제 항목이 아닌 것은?",["테더링","PC 연결","카메라 촬영","GPS 위치 추적"],3,"통제 항목은 테더링·PC연결·카메라·저장장치예요."],
+ ["MDM/EMM 통제 항목이 아닌 것은?",["테더링","PC 연결","카메라 촬영","GPS 위치 추적"],3,"테더링·PC연결·카메라·저장장치예요."],
  ["예스24가 랜섬웨어로 서비스가 마비된 기간은?",["1일","4일","7일","16일"],1,""],
  ["외부 메일 발신 3원칙이 아닌 것은?",["개인메일 사용 금지","외부 수신인 있으면 개인별·비밀참조","첨부는 부서장 승인 후","발신 전 보안 담당자 사전 신고"],3,""],
  ["2023년 챗GPT 입력 사고 3건에 없는 것은?",["소스코드 전체 입력","코드 최적화 요청","회의 녹음으로 회의록 작성","고객 명단 번역"],3,""],
  ["이직 준비 직원이 파일명을 무엇으로 위장했나?",["이력서","의료비 영수증","세금계산서","택배 송장"],1,""],
  ["보안사고·징후 발생 시 올바른 행동은?",["혼자 해결 후 보고","동기 단톡방에 공유","부서장 보고 + 보안 부서 즉시 신고","다음 정기 점검 때 보고"],2,""],
- ["소속을 밝히고 쓴 글과 관련된 원칙은?",["개인 의견이 회사 의견으로 오인되지 않게 주의","업무 유관자에게만 공유","부서장 승인 후 게시","익명으로만 게시"],0,""]
-]};
-const Q2 = {
+ ["소속을 밝히고 쓴 글과 관련된 원칙은?",["개인 의견이 회사 의견으로 오인되지 않게 주의","업무 유관자에게만 공유","부서장 승인 후 게시","익명으로만 게시"],0,""],
+ ["SKT 해킹사고 후 이탈자 수는?",["16만 명","83.5만 명","297만 명","3,370만 명"],1,""],
+ ["롯데카드가 카드 재발급 등 조치에 집행한 금액은?",["48억","180억","201억","810억"],1,""],
+ ["예스24의 최대 과징금은?",["48억","180억","201억","810억"],2,""],
+ ["2025년 외부 유입 메일 건수는?",["약 3억 6천만 건","약 13억 8천만 건","39만 건","6,447건"],1,""],
+ ["수신 메일 중 악성메일 포함 가능 건수는?",["3.8만 건","39만 건","3억 6천만 건","168건"],1,"비율로는 0.038%예요."],
+ ["S호텔 마케팅 메일 대상 고객 수는?",["39명","168명","297명","3,370명"],1,""],
+ ["'촬영기기'로 분류된 반입 제한 물품이 아닌 것은?",["디지털 카메라","필름 카메라","폴라로이드","USB"],3,"USB는 '저장매체'로 반입 제한이에요."],
+ ["사내 온라인 회의에 써야 하는 플랫폼은?",["Zoom","Google Meet","MS Teams","Knox Meeting"],3,""],
+ ["재택근무를 할 수 있는 장소는?",["카페","PC방","자택","도서관"],2,""],
+ ["자료에 나온 클린데스크 3가지가 아닌 것은?",["서랍·캐비닛 잠금","비밀번호 포스트잇 금지","사용 후 자료 파쇄","퇴근 시 모니터 끄기"],3,""],
+ ["회사 내용 언급 3원칙이 아닌 것은?",["회사·고객사·협력사 정보 누설 금지","개인 의견이 회사 의견으로 오인되지 않게","업무 유관자 외 공유 금지","언론 인터뷰는 개인 자유"],3,""],
+ ["협력업체를 사칭한 피싱메일로 구매대금을 갈취당하는 건 어느 자산의 위협인가?",["재무","물적","IT","지적"],0,""],
+ ["산업스파이에 의한 영업비밀·특허 탈취는 어느 자산의 위협인가?",["재무","물적","인적","지적"],3,""],
+ ["비밀유지계약서 제5조의 주제는?",["보안시스템 등을 통한 이력수집 및 활용 동의","경업 금지","퇴직금 지급","근무시간 규정"],0,""]
+],
+sa: [
+ ["삼성 공통 회사 메일시스템 이름은?",["knoxportal","녹스포털","knox"],"Knox Portal",""],
+ ["백신 프로그램 이름은?",["v3"],"V3",""],
+ ["Wi-Fi·USB를 제어하는 PC통제 프로그램 이름은?",["escort","에스코트"],"Escort",""],
+ ["문서 암호화 프로그램 이름은?",["nasca","나스카"],"Nasca",""],
+ ["사내 온라인 회의 플랫폼 이름은?",["knoxmeeting","녹스미팅"],"Knox Meeting",""],
+ ["입문 시 카메라를 자동 차단하는 모바일 보안솔루션의 영문 약자 하나는?",["mdm","emm","mdm또는emm","mdmemm"],"MDM 또는 EMM",""],
+ ["임직원 메일 계정의 도메인은? (예: ○○○.com)",["samsungcom","samsung"],"@samsung.com",""],
+ ["2025년 보안장비가 차단한 외부 메일 비율은 몇 %?",["25.7"],"25.7%",""],
+ ["SKT에 부과된 과징금은 약 몇 억 원?",["1348"],"1,348억 원",""],
+ ["쿠팡의 유출 계정은 몇 만 개?",["3370"],"3,370만 개",""],
+ ["예스24는 랜섬웨어로 며칠 동안 서비스가 마비됐나?",["4"],"4일",""],
+ ["기업 해킹은 하루 평균 몇 건 발생했나?",["3.8"],"3.8건",""],
+ ["외부 수신인이 있으면 개인별 발신 또는 '○○참조'로 바꿔 보낸다. ○○은?",["비밀참조","비밀","bcc","숨은참조"],"비밀참조",""],
+ ["외부로 첨부파일을 보낼 때 누구의 승인을 받아야 하나?",["부서장"],"부서장",""],
+ ["문서 첨부 악성메일에서 누르면 안 되는 버튼 이름은?",["콘텐츠사용","컨텐츠사용"],"콘텐츠 사용",""],
+ ["5대 자산: 재무·물적·IT·인적·○○",["지적"],"지적",""],
+ ["영업비밀: 공공연히 알려져 있지 않고 독립된 ○○○ 가치를 가진 정보",["경제적"],"경제적",""],
+ ["국세청 사칭 메일의 가짜 도메인은?",["homtextgokr","homtext"],"homtext.go.kr",""],
+ ["재택근무는 어디에서만 해야 하나?",["자택","집"],"자택",""],
+ ["출장 중 PC 분실 시 부서장 외에 신고할 사람은?",["보안담당자","보안담당"],"보안 담당자",""],
+ ["클린데스크: 계정 비밀번호를 여기에 써 두면 안 된다.",["포스트잇","메모지"],"포스트잇",""],
+ ["클린데스크: 사용한 자료는 방치하지 말고 ○○한다.",["파쇄"],"파쇄",""],
+ ["보안봉투·보안스티커를 훼손하면 무엇에 해당하나?",["보안위규","위규"],"보안위규",""],
+ ["S호텔은 고객 몇 명에게 수신자를 전체 공개한 메일을 보냈나?",["168"],"168명",""]
+]},
+quiz2: {
 ox: [
  ["오늘날의 Compliance는 법을 지키는 데 그치지 않고 적극적으로 윤리적 행동을 하는 것이다.","O",""],
  ["준법경영 미비 시 기관 제재에는 인·허가 및 수주 제한이 포함된다.","O",""],
@@ -685,7 +761,30 @@ ox: [
  ["적법하게 수집한 시장조사 자료는 출처를 표시하지 않아도 된다.","X","반드시 출처를 표시해야 해요."],
  ["1차 정보수령자만 처벌되고 2차 이후는 처벌되지 않는다.","X","2차·다차 수령자도 처벌돼요."],
  ["6개월 이내 매매 차익은 내부정보 이용 여부와 관계없이 회사에 반환한다.","O",""],
- ["전략물자에 해당하지 않으면 모든 거래가 허가 없이 수출 가능하다.","X","상황허가 대상과 우려거래자 목록도 확인해야 해요."]
+ ["전략물자에 해당하지 않으면 모든 거래가 허가 없이 수출 가능하다.","X","상황허가 대상과 우려거래자 목록도 확인해야 해요."],
+ ["준법경영 미비 리스크 중 '임직원 처벌'에는 형사처벌·과태료·과징금이 있다.","O",""],
+ ["경기 불황기에는 법 집행이 약해지는 경향이 있다.","X","오히려 강화돼요."],
+ ["최근 기업 평가는 여전히 재무 성과만 본다.","X","준법·환경·윤리까지 포괄해요."],
+ ["재판매가격유지행위 제한은 공정거래 분야 이슈다.","O",""],
+ ["개인정보보호는 소비자보호 분야 이슈다.","O",""],
+ ["담합에 직접 관여한 임직원에 대한 형사처벌은 줄어드는 추세다.","X","늘어나는 추세예요."],
+ ["산업 협회를 통해 경쟁사 가격 정보를 받는 것은 허용된다.","X","제3자를 통한 민감 정보 요청·수집은 금지예요."],
+ ["부당지원행위는 주로 기업집단 내부 계열사 간 거래에서 문제가 된다.","O","그래서 '부당 내부거래'라고도 해요."],
+ ["태광 사례의 김치 구매 규모는 총 512톤, 약 96억 원어치였다.","O",""],
+ ["사익편취행위 규제는 일반 부당지원행위 규제와 같은 것이다.","X","별개의 규제예요."],
+ ["계열사와 거래할 때 금액 산출 자료 등 증거 자료를 보관해야 한다.","O",""],
+ ["FCPA는 외국 공무원 뇌물과 회계 부정을 규제한다.","O",""],
+ ["청탁금지법은 형법의 뇌물죄보다 좁은 범위를 규제한다.","X","더 광범위하게 규제해요."],
+ ["금전과 유가증권은 청탁금지법상 선물에 포함된다.","X","선물에서 제외돼요."],
+ ["공직자에 대한 선물·접대·기부·후원은 Compliance팀 검토를 거친다.","O",""],
+ ["실패한 실험 데이터는 영업비밀이 될 수 없다.","X","기술 정보로서 영업비밀이에요."],
+ ["경력 입사자는 이전 직장 자료를 참고용으로 PC에 보관해도 된다.","X","보관·활용 모두 금지예요."],
+ ["NDA로 받은 자료는 타 사업부와 자유롭게 공유할 수 있다.","X","업무상 필수 관련자에게만 공유해요."],
+ ["SK이노베이션은 영업비밀 소송 제기 다음 날 사내 메일로 자료 삭제를 지시했다.","O",""],
+ ["계약을 협의 중인 회사는 '협력사'에 포함되지 않는다.","X","협의 중인 회사도 포함돼요."],
+ ["친인척에게 미공개중요정보를 알려주기만 해도 금지 행위다.","O",""],
+ ["미사일 관련 수출통제 체제는 NSG다.","X","미사일은 MTCR, NSG는 핵무기예요."],
+ ["과거에 용인된 행위는 지금도 위법이 아니다.","X","규제 강화로 위법이 될 수 있어요."]
 ],
 mc: [
  ["준법경영 미비 리스크 3가지가 아닌 것은?",["회사 평판 Risk","임직원 처벌","기관 제재","주가 상한 제한"],3,""],
@@ -705,39 +804,120 @@ mc: [
  ["생성형 AI 이슈로 자료에 없는 것은?",["저작권 침해","딥페이크 오남용","사회적 편견 내포","전력 사용량 증가"],3,""],
  ["생화학 무기 관련 수출통제 체제는?",["WA","AG","NSG","MTCR"],1,""],
  ["삼성 Compliance Program 3요소가 아닌 것은?",["Prevent","Detect","Respond","Report"],3,""],
- ["효과적 준법감시 프로그램 시 기업 형사책임을 감면하는 미국 연방양형기준 장은?",["제5장","제8장","제10장","제1540장"],1,""]
-]};
+ ["효과적 준법감시 프로그램 시 기업 형사책임을 감면하는 미국 연방양형기준 장은?",["제5장","제8장","제10장","제1540장"],1,""],
+ ["독일 승용차 4개사가 합의한 내용은?",["가격 인상","생산량 감축","요소수 분사량을 줄이는 SW 도입","판매지역 분할"],2,""],
+ ["불가피한 모임에서 문제 소지 논의가 나왔을 때 올바른 행동은?",["반대 의견 표명 → 퇴장 → 복귀 후 서면 기록","조용히 듣고 계속 참석","나중에 개인 메일로 반대","논의 내용을 녹음"],0,""],
+ ["메르뱅 와인 구매 규모는?",["22억 원","33억 원","46억 원","96억 원"],2,""],
+ ["태광 총수일가가 얻은 최소 이익은?",["22억 원","33억 원","46억 원","96억 원"],1,""],
+ ["'공직유관단체'의 뜻은?",["정부가 출자하거나 인사에 개입하는 단체","공무원 노조","공공기관 거래처","언론사"],0,""],
+ ["자료에 나온 '특정 현안' 예시가 아닌 것은?",["공정위 조사","소방서의 사업장 점검","평가자와 피평가자 관계","일상적인 업무 협의"],3,""],
+ ["'17~'18년 LG화학에서 SK이노베이션으로 이직한 인원은?",["10여 명","50여 명","100여 명","300여 명"],2,""],
+ ["영업비밀 '경영 정보'가 아닌 것은?",["재무관리·경영분석 정보","경영전략·신규투자 계획","마케팅 판매 계획","제품 설계도"],3,"설계도는 기술 정보예요."],
+ ["생성형 AI '사용 시' 주의사항은?",["결과물을 검증한 뒤 이용","학습 데이터 활용 검토 프로세스 준수","결과물 지속 점검·수정","학습 데이터의 저작권 침해 유의"],0,"나머지는 '개발 시' 주의사항이에요."],
+ ["한미약품 공시 이후 주가 변화는?",["62만 → 42만 원","42만 → 62만 원","62만 → 22만 원","82만 → 42만 원"],0,""],
+ ["한미약품 악재성 미공개정보로 손실을 피해 과징금을 받은 인원은?",["4명","14명","24명","40명"],1,""],
+ ["단기매매 차익을 회사에 반환해야 하는 기준 기간은?",["1개월","3개월","6개월","12개월"],2,""],
+ ["재래식 무기 관련 수출통제 체제는?",["WA","AG","NSG","MTCR"],0,""],
+ ["전략물자 수출 시 가장 먼저 확인할 것은?",["전략물자 여부","우려 거래자 목록","상황허가 대상","거래처 신용도"],0,""],
+ ["Compliance Program 평가지침을 낸 미국 법무부의 약자는?",["DOJ","FTC","SEC","ITC"],0,""],
+ ["LG화학–SK이노베이션 영업비밀 사건을 판정한 미국 기관은?",["DOJ","FTC","SEC","ITC"],3,""]
+],
+sa: [
+ ["담합 과징금 한도는 위반 기간 관련 매출액의 몇 %?",["20"],"20%",""],
+ ["독일 승용차 기술 담합 과징금은 몇 억 원?",["423"],"423억 원",""],
+ ["태광 사익편취 과징금은 몇 억 원?",["22"],"22억 원",""],
+ ["청탁금지법 시행 연도는?",["2016","2016년9월","201609"],"2016년(9월)",""],
+ ["청탁금지법상 음식물 한도는 몇 만 원?",["5"],"5만 원",""],
+ ["농수산물·농수산가공품 선물 한도는 몇 만 원?",["15"],"15만 원",""],
+ ["조화·화환 한도는 몇 만 원?",["10"],"10만 원",""],
+ ["미국 해외부패방지법의 영문 약자는?",["fcpa"],"FCPA",""],
+ ["담합의 다른 이름(4글자)은?",["카르텔"],"카르텔",""],
+ ["실질 역할 없는 회사를 끼워 넣는 거래를 무엇이라 하나?",["통행세거래","통행세"],"통행세 거래",""],
+ ["한미약품 미공개정보로 과징금을 받은 인원은 몇 명?",["14"],"14명",""],
+ ["몇 개월 이내 매매 차익을 회사에 반환해야 하나?",["6"],"6개월",""],
+ ["전략물자로 지정된 품목은 약 몇 개?",["1600","1600여"],"약 1,600여 개",""],
+ ["미사일 관련 수출통제 체제 약자는?",["mtcr"],"MTCR",""],
+ ["핵무기 관련 수출통제 체제 약자는?",["nsg"],"NSG",""],
+ ["삼성 Compliance Program에서 '모니터링'에 해당하는 영단어는?",["detect"],"Detect",""],
+ ["삼성 Compliance Program에서 '예방'에 해당하는 영단어는?",["prevent"],"Prevent",""],
+ ["삼성 Compliance Program에서 '사후관리'에 해당하는 영단어는?",["respond"],"Respond",""],
+ ["위법 행위를 감지하면 즉시 알려야 하는 곳은?",["compliance","컴플라이언스","준법"],"Compliance팀",""],
+ ["SK가 LG에 지급하기로 합의한 배상금은 몇 조 원?",["2"],"2조 원",""],
+ ["다른 회사와 맺는 비밀유지협약의 영문 약자는?",["nda"],"NDA",""],
+ ["FCPA가 외국 기업에 적용되는 요건은 몇 가지?",["5"],"5가지",""],
+ ["효과적 준법감시 프로그램 시 형사책임을 감면하는 미국 연방양형기준은 제 몇 장?",["8"],"제8장",""],
+ ["영업비밀 Two-way 관리: 자사 영업비밀 유출과 타사 영업비밀 ○○○○",["부정유입","유입"],"부정유입",""],
+ ["공공기관 의사결정 등에 참여하는 민간인·기업을 청탁금지법에서 무엇이라 하나?",["공무수행사인"],"공무수행사인",""],
+ ["생화학 무기 관련 수출통제 체제 약자는?",["ag"],"AG",""]
+]}
+};
 
-function build(id, Q){
-  const root=document.getElementById(id);
-  const total=Q.ox.length+Q.mc.length;
+const PICK = {ox:10, mc:8, sa:6};
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem('gb_seen')||'{}'); }catch(e){ return {}; } },
+  set(v){ try{ localStorage.setItem('gb_seen', JSON.stringify(v)); }catch(e){} }
+};
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+/* 덜 본 문제를 우선, 같은 횟수끼리는 무작위 */
+function draw(quizId, type, list, n){
+  const seen = store.get();
+  const items = list.map((q,i)=>({q, key:`${quizId}.${type}.${i}`}));
+  return shuffle(items).sort((a,b)=>(seen[a.key]||0)-(seen[b.key]||0)).slice(0,n);
+}
+function markSeen(keys){ const s=store.get(); keys.forEach(k=>s[k]=(s[k]||0)+1); store.set(s); }
+const norm = s => { let v=String(s).toLowerCase().replace(/[\s,.\-·@()'"~]/g,'').replace(/^(약|제)/,'');
+  let prev; do{ prev=v; v=v.replace(/(억원|만원|조원|억|만|조|원|명|개월|월|일|건|개|년|장|팀|가지|여|%|퍼센트)$/,''); }while(v!==prev && v);
+  return v; };
+
+function build(id){
+  const B = BANK[id];
+  const root = document.getElementById(id);
+  root.innerHTML='';
+  const sets = {ox:draw(id,'ox',B.ox,PICK.ox), mc:draw(id,'mc',B.mc,PICK.mc), sa:draw(id,'sa',B.sa,PICK.sa)};
+  markSeen([...sets.ox,...sets.mc,...sets.sa].map(x=>x.key));
+  const total = PICK.ox+PICK.mc+PICK.sa;
   let done=0, right=0;
+  const info=document.createElement('p'); info.className='note';
+  info.innerHTML=`문제은행 OX ${B.ox.length} · 객관식 ${B.mc.length} · 단답형 ${B.sa.length}문제 중에서 무작위로 ${total}문제를 뽑았어요. 아직 안 나온 문제가 먼저 나와요.`;
+  root.appendChild(info);
   const sb=document.createElement('div'); sb.className='score';
-  sb.innerHTML=`<span>정답 <b class="r">0</b> / 푼 문제 <b class="d">0</b> / 전체 ${total}</span><button>다시 풀기</button>`;
+  sb.innerHTML=`<span>정답 <b class="r">0</b> / 푼 문제 <b class="d">0</b> / ${total}</span><button>새 문제 뽑기</button>`;
   root.appendChild(sb);
-  const upd=()=>{sb.querySelector('.r').textContent=right;sb.querySelector('.d').textContent=done;};
+  sb.querySelector('button').onclick=()=>{ build(id); root.scrollIntoView({behavior:'smooth'}); };
+  const upd=()=>{ sb.querySelector('.r').textContent=right; sb.querySelector('.d').textContent=done;
+    if(done===total){ sb.querySelector('span').innerHTML=`끝! <b>${right}</b> / ${total} 정답 (${Math.round(right/total*100)}점)`; } };
   const head=t=>{const h=document.createElement('h4');h.textContent=t;h.style.margin='18px 0 6px';root.appendChild(h);};
-  const mk=(n,text,opts,ans,exp,isOX)=>{
-    const q=document.createElement('div');q.className='q';
-    q.innerHTML=`<div class="qt"><b>${n}</b>${text}</div>`;
-    const o=document.createElement('div');o.className='opts'+(isOX?' ox':'');
-    const e=document.createElement('div');e.className='exp';
-    opts.forEach((t,i)=>{const b=document.createElement('button');b.textContent=isOX?t:`${'①②③④'[i]} ${t}`;
-      b.onclick=()=>{done++; const ok=i===ans; if(ok)right++;
-        [...o.children].forEach((x,j)=>{x.disabled=true; if(j===ans)x.classList.add('ok');});
-        if(!ok)b.classList.add('ng');
-        e.innerHTML=(ok?'<b style="color:var(--green)">정답!</b> ':'<b style="color:var(--red)">오답</b> 정답은 '+(isOX?opts[ans]:'①②③④'[ans])+'. ')+(exp||'');
-        e.classList.add('show'); upd();};
-      o.appendChild(b);});
-    q.appendChild(o);q.appendChild(e);root.appendChild(q);
+  const card=(n,text)=>{const q=document.createElement('div');q.className='q';q.innerHTML=`<div class="qt"><b>${n}</b>${text}</div>`;root.appendChild(q);return q;};
+  const expBox=q=>{const e=document.createElement('div');e.className='exp';q.appendChild(e);return e;};
+  const finish=(e,ok,ansText,exp)=>{ done++; if(ok)right++;
+    e.innerHTML=(ok?'<b style="color:var(--green)">정답!</b> ':`<b style="color:var(--red)">오답</b> 정답은 <b>${ansText}</b>. `)+(exp||'');
+    e.classList.add('show'); upd(); };
+  const choice=(n,text,opts,ans,exp,isOX)=>{
+    const q=card(n,text); const o=document.createElement('div'); o.className='opts'+(isOX?' ox':''); q.appendChild(o); const e=expBox(q);
+    opts.forEach((t,i)=>{ const b=document.createElement('button'); b.textContent=isOX?t:`${'①②③④'[i]} ${t}`;
+      b.onclick=()=>{ [...o.children].forEach((x,j)=>{x.disabled=true; if(j===ans)x.classList.add('ok');}); if(i!==ans)b.classList.add('ng');
+        finish(e,i===ans,isOX?opts[ans]:`${'①②③④'[ans]} ${opts[ans]}`,exp); };
+      o.appendChild(b); });
   };
   head('OX');
-  Q.ox.forEach((x,i)=>mk(i+1,x[0],['O','X'],x[1]==='O'?0:1,x[2],true));
+  sets.ox.forEach((x,i)=>choice(i+1,x.q[0],['O','X'],x.q[1]==='O'?0:1,x.q[2],true));
   head('객관식');
-  Q.mc.forEach((x,i)=>mk(i+1,x[0],x[1],x[2],x[3],false));
-  sb.querySelector('button').onclick=()=>{root.innerHTML='';build(id,Q);};
+  sets.mc.forEach((x,i)=>{ const [t,opts,ans,exp]=x.q; const order=shuffle([0,1,2,3]);
+    choice(i+1,t,order.map(k=>opts[k]),order.indexOf(ans),exp,false); });
+  head('단답형');
+  sets.sa.forEach((x,i)=>{ const [t,accept,shown,exp]=x.q;
+    const q=card(i+1,t); const row=document.createElement('div'); row.className='sa';
+    row.innerHTML=`<input type="text" placeholder="답 입력 (숫자만 써도 돼요)" autocomplete="off"><button class="go">확인</button><button class="pass">모르겠어요</button>`;
+    q.appendChild(row); const e=expBox(q);
+    const inp=row.querySelector('input'), go=row.querySelector('.go'), pass=row.querySelector('.pass');
+    const lock=()=>{inp.disabled=go.disabled=pass.disabled=true;};
+    const check=()=>{ const v=norm(inp.value); if(!v){inp.focus();return;}
+      const ok=accept.some(a=>norm(a)===v); lock(); inp.classList.add(ok?'ok':'ng'); finish(e,ok,shown,exp); };
+    go.onclick=check; inp.onkeydown=ev=>{ if(ev.key==='Enter') check(); };
+    pass.onclick=()=>{ lock(); inp.classList.add('ng'); finish(e,false,shown,exp); };
+  });
 }
-build('quiz1',Q1); build('quiz2',Q2);
+build('quiz1'); build('quiz2');
 </script>
 </body>
 </html>
