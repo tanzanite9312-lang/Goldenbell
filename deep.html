@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>골든벨 1등 심화노트 – 정보보호 · Compliance & Ethics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#14181f;--sub:#5d6677;--line:#e2e6ee;--bg:#f5f6fa;--card:#fff;--navy:#16244d;--blue:#3461e0;--blue-l:#eaf0ff;
+--gold:#c9961a;--gold-l:#fff5d9;--red:#d1435b;--red-l:#fdecef;--green:#1f9d6b;--green-l:#e6f6ef;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.62;font-size:15px;word-break:keep-all}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.hero{background:radial-gradient(circle at 85% 20%,#2c3f86 0,transparent 45%),linear-gradient(135deg,#0f1a3a,#16244d 60%,#203673);color:#fff;padding:42px 0 34px}
+.hero .tag{display:inline-block;border:1px solid rgba(255,214,102,.6);color:#ffd666;padding:3px 12px;border-radius:99px;font-size:13px;margin-bottom:12px}
+.hero h1{margin:0 0 8px;font-size:30px;letter-spacing:-.5px}
+.hero p{margin:4px 0;opacity:.88}
+.hero .rule{margin-top:16px;font-size:13px;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
+nav.top{position:sticky;top:0;z-index:30;background:rgba(15,26,58,.96);backdrop-filter:blur(6px)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 16px;scrollbar-width:none}
+nav.top a{white-space:nowrap;color:#cfd7ee;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.15)}
+nav.top a:hover{background:rgba(255,255,255,.1);color:#fff}
+h2.sec{font-size:24px;margin:46px 0 6px;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+h2.sec .n{background:var(--gold);color:#fff;font-size:14px;border-radius:8px;padding:3px 9px}
+.lead{color:var(--sub);margin:0 0 14px}
+h3{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:12px 0}
+.card h4{margin:0 0 8px;font-size:16px}
+.pg{display:inline-block;font-size:11.5px;font-weight:700;color:var(--blue);background:var(--blue-l);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.star{color:var(--gold);font-weight:800}
+ul,ol{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+b.k{color:var(--navy)}
+.trap{background:var(--red-l);border:1px solid #f4c4cd;border-radius:12px;padding:12px 14px;margin:10px 0}
+.trap .t{font-weight:800;color:var(--red);margin-bottom:4px}
+.tip{background:var(--gold-l);border:1px solid #f1dc9c;border-radius:12px;padding:12px 14px;margin:10px 0}
+.tip .t{font-weight:800;color:#8a6508;margin-bottom:4px}
+.note{font-size:13px;color:var(--sub);background:#eef0f5;border-radius:10px;padding:9px 12px;margin:10px 0}
+.quote{border-left:3px solid var(--sub);padding:6px 12px;color:#333;background:#fafbfd;margin:8px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;vertical-align:top}
+th{background:#eef2fb;color:var(--navy);font-weight:700;white-space:nowrap}
+.tbl{overflow-x:auto}
+td.num{font-weight:800;color:var(--blue);white-space:nowrap}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cnt{display:inline-grid;place-items:center;min-width:30px;height:24px;border-radius:7px;background:var(--navy);color:#fff;font-weight:800;font-size:13px;margin-right:6px;padding:0 6px}
+/* cloze */
+.cz{cursor:pointer;background:var(--navy);color:transparent;border-radius:5px;padding:0 4px;user-select:none;transition:.15s}
+.cz.open{background:var(--gold-l);color:var(--ink);font-weight:800}
+.czbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button.b{font:inherit;font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 13px;cursor:pointer}
+button.b.p{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+button.b:disabled{opacity:.45;cursor:default}
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fc{width:100%;max-width:560px;min-height:190px;perspective:1200px;cursor:pointer}
+.fc-in{position:relative;width:100%;min-height:190px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:18px;font-weight:700}
+.fc-f{background:#fff;border:2px solid var(--navy)}
+.fc-b{background:var(--navy);color:#fff;transform:rotateY(180deg)}
+.fc-f small,.fc-b small{font-size:12px;font-weight:500;opacity:.7;margin-bottom:8px}
+.fc-meta{font-size:13px;color:var(--sub)}
+/* quiz */
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.q .qt{font-weight:600;margin-bottom:10px}
+.q .qt b{color:var(--gold);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts button{font:inherit;font-size:14px;text-align:left;border:1px solid var(--line);background:#f8f9fc;border-radius:10px;padding:9px 12px;cursor:pointer}
+.opts button.ok{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:700}
+.opts button.ng{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.opts button:disabled{cursor:default}
+.sa{display:flex;gap:8px;flex-wrap:wrap}
+.sa input{flex:1 1 180px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#f8f9fc}
+.sa input.ok{border-color:var(--green);background:var(--green-l)} .sa input.ng{border-color:var(--red);background:var(--red-l)}
+.exp{display:none;margin-top:10px;font-size:14px;background:#f1f3f8;border-radius:10px;padding:10px 12px}
+.exp.show{display:block}
+.qbar{position:sticky;top:46px;z-index:10;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;margin:10px 0;font-size:14px}
+.qbar button{font:inherit;font-size:13px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.chk input{margin-top:5px;width:17px;height:17px}
+footer{padding:40px 0 70px;text-align:center;color:var(--sub);font-size:13px}
+@media(max-width:560px){.hero h1{font-size:24px} h2.sec{font-size:21px} .fc-f,.fc-b{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="tag">개인 심화학습용 · 정책골든벨 1등 목표</span>
+  <h1>골든벨 1등 심화노트</h1>
+  <p>정보보호 24장 + Compliance &amp; Ethics 39장, 슬라이드에 적힌 내용을 빠짐없이 정리했어요.</p>
+  <div class="rule">원칙: <b>슬라이드에 있는 내용만</b> 다뤄요. 🔸표시 '암기 팁'은 외우기 쉽게 제가 만든 말이라 자료 원문이 아니에요. <span class="pg">정보 p.n</span><span class="pg">C&amp;E p.n</span>은 슬라이드 순서예요.</div>
+</div></header>
+
+<nav class="top"><div class="wrap">
+  <a href="#s1">① 출제 지도: 정보보호</a><a href="#s2">② 출제 지도: C&amp;E</a><a href="#s3">③ 함정 노트</a><a href="#s4">④ 숫자 전수표</a>
+  <a href="#s5">⑤ 개수 문제</a><a href="#s6">⑥ 사례 해부</a><a href="#s7">⑦ 빈칸 채우기</a><a href="#s8">⑧ 플래시카드</a><a href="#s9">⑨ 고난도 문제</a><a href="#s10">⑩ D-day 체크</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- =============== 1 =============== -->
+<h2 class="sec" id="s1"><span class="n">1</span>출제 지도: 정보보호 (24장)</h2>
+<p class="lead">슬라이드 한 장씩, 화면에 적힌 문구와 숫자를 모두 옮겼어요. <span class="star">★</span>는 문제로 나올 가능성이 특히 높은 곳이에요.</p>
+
+<div class="card"><h4><span class="pg">정보 p.1</span>표지</h4><p>"Security · 경력입문교육"</p></div>
+
+<div class="card"><h4><span class="pg">정보 p.2~3</span>2025년 보안사고 사례 (뉴스 화면)</h4>
+<ul>
+<li><span class="star">★</span> SKT: "SKT에 과징금 <b class="k">1,348억</b> 부과 '역대 최대'" (MBC)</li>
+<li><span class="star">★</span> 쿠팡: "쿠팡 계정 <b class="k">3,370만 개</b> 이름·전화번호·주소 유출" (MBC)</li>
+<li>KT: "'모르는 새 소액결제'..KT 쓰는 광명 주민들" (SBS) / "소액결제 뚫린 KT, 서버도 해킹 당했다"</li>
+<li>롯데카드: "개인정보 유출 <b class="k">297만 명</b>…'보안 강화' 사과" (MBC)</li>
+<li>"SKT 2021년부터 해킹 공격 받아…정부 'SKT 해킹은 막을 수 있었던 인재'" — 부제: 유심해킹 19일 만에 대국민 사과 / 전 그룹사 보안투자 확대 / 외부 전문가 정보보호혁신위 / 위약금 면제, 형평성 법적 문제 검토</li>
+<li><span class="star">★</span> "해커 무법지대 된 대한민국… 기업 해킹 <b class="k">하루 3.8건</b>" — 2021년부터 올해 8월까지 기업 대상 해킹 <b class="k">6,447건</b> · "SKT·KT부터 예스24·롯데카드까지… '보안 투자 소홀한 탓'"</li>
+<li>쿠팡 기사(이코노미스트, 2025.12.07): "무방비 유출된 개인정보…쿠팡 '로켓성장' 멈추나" — 내부자 해킹 공격에 3,370만 계정 침탈 / 1조 원대 과징금 위기·고객 이탈 우려</li>
+<li>예스24 공식 사과문: <b class="k">2025년 6월 9일</b> 외부 세력의 <b class="k">랜섬웨어</b> 공격 → 전사 시스템 마비, 서비스 접속 중단 (도서 주문·전자책 열람·공연 예매 등)</li>
+</ul>
+<div class="tbl"><table><tr><th>롯데카드 유출 대상</th><th>유출 정보 (출처: 롯데카드)</th></tr>
+<tr><td class="num">28만</td><td>카드번호, 비밀번호(2자리), 유효기간, CVC, 고객정보(주민번호, 생년월일, 전화번호 등)</td></tr>
+<tr><td class="num">47만</td><td>카드번호(암호화), 고객정보(주민번호 등), 온라인결제정보(결제요청금액 등)</td></tr>
+<tr><td class="num">222만</td><td>카드번호(암호화), 온라인결제정보(결제금액 등)</td></tr></table></div>
+<div class="tip"><div class="t">🔸 암기 팁</div>28 + 47 + 222 = <b>297만</b>. 가장 민감한 정보(비밀번호·CVC)가 샌 건 가장 작은 그룹인 28만이에요.</div>
+</div>
+
+<div class="card"><h4><span class="pg">정보 p.4</span><span class="star">★</span>보안사고로 인한 기업의 피해</h4>
+<p>"개인정보 유출, 랜섬웨어 감염 등 기업의 보안사고는 기업의 경영활동에 큰 영향"</p>
+<div class="tbl"><table><tr><th></th><th>SKT</th><th>롯데카드</th><th>예스24</th></tr>
+<tr><td>과징금</td><td>역대 최대 <b>약 1,348억 원 부과</b></td><td>최대 <b>810억 원 부과 가능</b></td><td>최대 <b>201억 원 부과 가능</b></td></tr>
+<tr><td>고객</td><td>해킹사고 후 <b>83.5만 명</b> 이탈자</td><td>해킹사고 이후 한 달 동안 <b>16만 명</b> 해지</td><td>랜섬웨어 감염으로 <b>4일</b> 동안 서비스 마비</td></tr>
+<tr><td>비용</td><td>신규가입 중단 등 피해금액 <b>1조 원 이상 추정</b></td><td>사고 후 카드 재발급 등 조치 <b>180억 원 집행</b></td><td>복구를 위해 <b>48억 원</b> 해커에게 지불(추정)</td></tr></table></div>
+<p>결론 문구: 보안사고는 이제 단순한 이슈가 아닌 <b class="k">기업의 손익에 직접적인 영향</b>을 줄 뿐 아니라 <b class="k">기업의 경영활동 중단 등 사회적인 신뢰 하락</b>으로 이어짐</p>
+</div>
+
+<div class="card"><h4><span class="pg">정보 p.5</span><span class="star">★</span>기업이 보호해야 하는 자산 = 기업 내 모든 유·무형 자산</h4>
+<div class="tbl"><table><tr><th>자산</th><th>예시</th><th>위협 사례</th></tr>
+<tr><td>재무</td><td>현금, 예금, 주식, 매출 채권 등</td><td>피싱메일로 협력업체로 가장하여 <b>구매 대금 갈취</b></td></tr>
+<tr><td>물적</td><td>공장, 건물, 기계장치, 차량 등</td><td>비인가자 사업장 출입에 의한 <b>시설 파괴, 도난</b></td></tr>
+<tr><td>IT</td><td>H/W, S/W, 클라우드, 데이터 등</td><td>해킹 공격 등에 의한 <b>개인정보 유출, 시스템 파괴</b></td></tr>
+<tr><td>인적</td><td>기술, 노하우, 업무경험, 지식 등</td><td>내부자 포섭, 인재 유출에 의한 <b>핵심 기술 유출</b></td></tr>
+<tr><td>지적</td><td>특허, 저작권, 상표권, 디자인권 등</td><td>산업 스파이 등에 의한 <b>영업비밀, 특허 등 탈취</b></td></tr></table></div>
+<p>"업무 중에 작성한 회의록과 메일, 업무와 관련된 대화와 아이디어, 그리고 <b class="k">나 자신까지!</b> 내가 다루는 모든 것들이 회사의 중요한 자산입니다"</p>
+<div class="tip"><div class="t">🔸 암기 팁</div>순서 그대로 "<b>재물 IT 인지</b>(재물이 IT로 인지된다)". 사람 머릿속 = 인적, 서류로 등록된 권리 = 지적.</div>
+</div>
+
+<div class="card"><h4><span class="pg">정보 p.6</span><span class="star">★</span>비밀유지계약서(Agreement) — "회사와 임직원 간 상호 약속"</h4>
+<ul>
+<li>계약의 목적: 임직원이 회사의 <b class="k">영업비밀 등의 정보를 비밀로 유지하고 보호</b>하기 위하여 필요한 제반사항에 대한 규정</li>
+<li>※ 영업비밀: <b class="k">공공연히 알려져 있지 아니하고 독립된 경제적 가치</b>를 가지는 것. 회사의 연구개발·영업방법·생산방법·판매방법 및 기타 영업활동에 유용한 기술상 또는 경영상의 정보, <b class="k">업무와 관련 있는 제3자로부터 알게 된 모든 정보와 자료</b></li>
+<li><b class="k">제5조</b> 보안시스템 등을 통한 이력수집 및 활용 동의 — 목적: 1. 영업비밀 등의 보호, 유출방지 2. 정보통신망의 원활한 운영·유지 3. 회사 자산의 오남용 및 업무 외 사용 차단</li>
+<li>보안 시스템·보안 프로그램에서 생성·수집되는 이력은 <b>회사가 보관하고 필요 시 열람</b>하는 것에 동의<br><span class="note" style="display:block">예: 출입 및 자산 반출입 관리, CCTV 운영, 정보통신망 접속관리, PC 사용 관리, 회사 업무용 문서관리, 파일 암호화, 출력물 관리, 사내 모바일 카메라 차단 및 통제 등</span></li>
+<li>임직원이 회사 외부로 반출하는 회사의 자산이나 회사에서 생성된 파일·메일·문서·기타 자료에 대해 <b class="k">보안검색(차량 포함)</b>을 실시하거나 보관, 필요 시 열람, 복사, 암호화 해제, 삭제, 분석 및 복구하는 것에 동의</li>
+</ul></div>
+
+<div class="card"><h4><span class="pg">정보 p.7</span>입사 후 회사의 보안관리 체계 안에서 생활</h4>
+<p>"기업은 자산 보호를 위해 보안관리 체계를 수립/운영"</p>
+<div class="tbl"><table><tr><th>구분</th><th>사외</th><th>사내</th></tr>
+<tr><td>신원 확인</td><td>주민등록증, 운전면허증, 학생증 등</td><td>사업장 출입 시 <b>사원증 지참</b></td></tr>
+<tr><td>이메일, 메신저</td><td>구글, 카카오톡, 텔레그램 등</td><td>회사에서 제공하는 <b>업무용 이메일, 메신저</b> 사용</td></tr>
+<tr><td>자료 관리</td><td>외부 클라우드, USB 등 외부 저장장치</td><td>사내 자료는 대외비이므로 <b>외부 저장소 접속/업로드 차단</b></td></tr>
+<tr><td>인터넷 사용</td><td>블로그, 웹툰, 게임, 생성형AI 등</td><td>악성코드 감염, 정보유출 방지를 위해 <b>비업무 사이트/외부 AI서비스 접근 제한</b></td></tr></table></div></div>
+
+<div class="card"><h4><span class="pg">정보 p.8</span><span class="star">★</span>출입 시 보안 유의사항</h4>
+<div class="grid">
+<div><b>출근 전 휴대폰 Check!</b><ul><li>사내 <b>촬영금지</b> — 입문 전 휴대폰 <b>보안 스티커</b> 부착!</li><li>(매번 귀찮고 불편하다면) 입문 시 자동으로 카메라가 차단되는 보안솔루션 <b>MDM, EMM</b> 설치!</li><li>MDM = Mobile Device Management / EMM = Enterprise Mobility Management</li><li>개인 모바일기기를 통해 기술/정보유출을 통제하기 위한 모바일 솔루션</li><li>통제 항목: <b>테더링, PC연결, 카메라 촬영, 저장장치 기능</b></li></ul></div>
+<div><b>기타 반입 물품 안내</b><ul><li>노트북, 태블릿, USB, SSD, HDD 등 <b>저장매체 반입 제한</b> — E-Book, PDA, 게임기, 전자사전도 No No.</li><li><b>촬영기기 반입 제한</b> — 디지털 카메라, 필름 카메라, 블랙박스, 폴라로이드 등</li><li><b>보안봉투 밀봉</b> 또는 <b>보안스티커 부착</b> 후 입문 가능 → <b>훼손 시 보안위규</b></li></ul></div>
+</div></div>
+
+<div class="card"><h4><span class="pg">정보 p.9</span><span class="star">★</span>PC 보안 — 보안SW 설치</h4>
+<p>"악성코드 감염, 내부자료 유출 등의 위협을 사전 차단하기 위해 보안SW 설치는 <b class="k">선택이 아닌 필수!</b>"</p>
+<div class="tbl"><table><tr><th>구분</th><th>프로그램</th><th>설명</th></tr>
+<tr><td>백신</td><td><b>V3</b></td><td>메일 열람, 인터넷 사용 등으로 유입되는 악성코드 및 바이러스 실시간 탐지</td></tr>
+<tr><td>PC통제</td><td><b>Escort</b></td><td>Wi-Fi, USB 연결 등 통신/저장 장치를 제어하여 PC 내 정보자산을 안전하게 보호</td></tr>
+<tr><td>문서 암호화</td><td><b>Nasca</b></td><td>내부 문서가 외부에 유출되더라도 열람 불가하도록 문서 파일을 암호화</td></tr>
+<tr><td>출력물 보안</td><td><b>SecuPrint, PrintChaser</b></td><td>업무(대외비, 극비)자료를 인쇄하여 사외 무단반출 시 탐지 및 추적관리를 위한 보안용지, 워터마크 등 적용</td></tr></table></div>
+<div class="tip"><div class="t">🔸 암기 팁</div>"<b>V3</b>로 백신 맞고, <b>Escort</b>(경호원)가 USB·Wi-Fi 문을 지키고, <b>Nasca</b>가 문서에 자물쇠, <b>Print</b>가 들어간 둘은 출력물."</div>
+</div>
+
+<div class="card"><h4><span class="pg">정보 p.10</span><span class="star">★</span>메일 보안 — 악성메일 유입 현황</h4>
+<ul><li>삼성 전 관계사는 공통 회사 메일시스템(<b>Knox Portal</b>) 사용, 외부 악성 메일은 <b>보안장비에서 1차 차단</b></li>
+<li>임직원은 <b>@samsung.com 도메인</b>으로 개인 메일 계정 생성</li>
+<li>'25년 외부 유입 메일 <b class="k">약 13억 8천만 건</b>, 이 중 <b class="k">25.7%(약 3억 6천만 건)</b>가 보안장비에서 차단 → 임직원 수신 <b>74.3%</b></li>
+<li>임직원 수신 메일 中 악성메일 포함 가능 → <b class="k">39만 건 유입(0.038%)</b></li>
+<li>결론: 보안 장비에 의한 차단은 한계가 있어 악성 메일에 대한 <b>임직원의 각별한 주의</b>가 필요</li></ul></div>
+
+<div class="card"><h4><span class="pg">정보 p.11~12</span>자주 유입되는 악성메일 종류 · 실제 사례</h4>
+<ul><li><b>개인정보 입력 유도</b> — 포털 사이트, 금융기관 사칭: 이메일/비밀번호 복구요청, 계정 비밀번호 재설정 등 <b>ID/PWD 입력유도</b>, 금융정보유출 보호 등 개인정보 확인요청, <b>카드번호, 보안카드(OTP) 정보 입력 유도</b> (예시: 네이버 '비밀번호 재확인' 화면)</li>
+<li><b>스크립트 파일 첨부</b> — 국세청 세금계산서, 택배 배송조회 유도 → 링크 클릭 시 <b>웹 브라우저 통해 감염</b> 또는 <b>추가 악성파일 다운로드</b> (예시: DHL 배송/추적 확인)</li>
+<li><b>이력서 등 문서파일 첨부</b> — MS office 문서 내 <b>악성 매크로 실행 악용</b>, <b>'콘텐츠 사용' 클릭금지</b> (예시: "콘텐츠를 불러올 수 없습니다" 화면)</li>
+<li>실제 유입 사례(국세청 전자세금계산서 사칭): 보낸 주소 hometaxadmin@<b>homtext.go.kr</b>(사칭) vs @<b>hometax.go.kr</b> → <b>도메인 확인</b>, <b>공식 로고(사이트) 확인</b>. 첨부는 .html 파일이고 "첨부파일을 클릭하라", "Internet Explorer로 열라"고 유도 (발급일자 2025년 7월 9일 / 2025년 11월 18일 화면)</li></ul></div>
+
+<div class="card"><h4><span class="pg">정보 p.13</span><span class="star">★</span>내부정보 유출 사례 — "임직원의 부주의 또는 고의적으로 메일을 통해"</h4>
+<div class="grid">
+<div><b>부주의에 의한 개인정보 유출</b><br>'23.1월, S호텔 담당자가 <b>고객 168명</b> 대상 마케팅 메일 발송 중 실수로 <b>개별 발송하지 않고 수신자를 전체 공개 발송</b> → 전체 수신자 이메일 주소 노출 → <b>과태료, 언론공개 등 피해</b> (메일 제목 "[서울OO호텔] 특별 프로모션 운영의 건")</div>
+<div><b>고의적인 내부정보 유출</b><br>'23.10월, <b>T경쟁사</b>로 이직 준비 중인 직원이 상당수 중요 업무자료의 <b>파일명을 의료비 영수증 등 개인자료로 위장</b>하여 개인 외부 이메일로 무단 반출 → <b>징계조치 중 퇴직(사고자 형사 고소)</b> (가짜 파일명 "의료비 영수증(OO병원).pdf", 대외비 → PDF)</div>
+</div></div>
+
+<div class="card"><h4><span class="pg">정보 p.14</span><span class="star">★</span>외부 메일 발신 시 준수사항</h4>
+<p>"외부메일 발신은 회사 메일시스템(Knox Portal)을 사용하고 내부 정보가 유출되지 않도록 부서장 승인 등을 통해 발신"</p>
+<ol><li><b>개인메일 사용금지</b> — 사내에서는 Knox Portal을 사용하여 외부 발신. Gmail, Naver, 카카오 等 외부 개인 웹메일 사용금지 (Yes: Knox Portal / No: Gmail·네이버메일)</li>
+<li><b>외부메일 발신 주의사항</b> — 외부 수신인 <b>1명 이상</b> 포함 시 <b>개인별 발신</b> 또는 <b>비밀참조 변경</b> 후 발신</li>
+<li><b>부서장 승인 필수</b> — 협업 등의 이유로 외부로 첨부파일 전송 시 <b>부서장 승인 후 발신</b> · ※ 회사 정책에 따라 <b>대외자료전송시스템</b> 활용</li></ol>
+<p class="note">화면 예시 문구: "본 메일은 외부 사용자가 포함되어 있어 보안정책에 의해 승인 후에 발신되도록 설정되며 승인된 시점에 발송됩니다. 승인자는 정보유출방지를 목적으로 본 메일의 본문 및 첨부를 확인하여 승인 또는 반려할 수 있습니다." · "발신 대기 설정에 따라 20초 후에 발신됩니다."</p></div>
+
+<div class="card"><h4><span class="pg">정보 p.15</span><span class="star">★</span>인터넷 보안 — 생성형AI 활용 주의사항</h4>
+<p>기사: "우려가 현실로… 삼성전자, 챗GPT 빗장 풀자마자 '오남용' 속출" (이코노미스트, <b>2023.9.27</b>) — 챗GPT에 삼성전자 기업 정보를 입력하는 <b>3건</b>의 사고</p>
+<ul><li>임직원 A: <b>반도체 설비 계측 데이터베이스(DB) 다운로드 프로그램</b>의 소스 코드 실행 중 오류 → <b>소스 코드 전부를 복사</b>해 챗GPT에 입력, 해결 방법 문의</li>
+<li>임직원 B: <b>수율·불량 설비 파악</b>을 위해 작성한 프로그램 코드 → <b>소스 전체</b>를 입력하고 <b>코드 최적화</b> 요청</li>
+<li>임직원 C: <b>스마트폰으로 녹음한 회의 내용</b>을 <b>네이버 클로바</b> 앱으로 <b>문서 파일로 변환</b>한 뒤 챗GPT에 <b>회의록 작성</b> 요청</li></ul>
+<p>민감 데이터가 외부 서버에 전송 및 저장되어 <b class="k">회수하는 것이 불가능</b>하며 이를 학습하여 <b class="k">불특정 다수에게 제공될 가능성</b> 존재 → "사내에서는 외부 생성형AI 접속이 차단! <b>내부 생성형AI를 활용해주세요!</b>"</p>
+<p><b>회의 시 주의사항</b>: 스마트폰으로 회의 내용 녹음 및 반출 금지 / 온라인 미팅 플랫폼은 <b>Knox Meeting</b>을 활용할 것 ※ Zoom, Google Meet, MS Teams 등 외부 솔루션 <b>지양</b></p></div>
+
+<div class="card"><h4><span class="pg">정보 p.16~17</span>사외 근무</h4>
+<div class="grid">
+<div><b>출장 중 유의사항</b><ul><li>출장용 PC에도 보안프로그램 <b>필수 설치</b></li><li>업무용 PC는 항상 <b>직접 휴대</b> (탁송, 차량보관 및 공공장소 방치 금지)</li><li>PC 분실 시, 반드시 <b>부서장 및 보안 담당자</b>에게 신고</li></ul></div>
+<div><b>재택근무 유의사항</b><ul><li>재택 근무는 <b>자택에서 수행</b> (카페, PC방 등 공개된 장소에서 업무 금지!)</li><li><b>OS, 백신 등 보안 업데이트 최신화</b> (PC 보안관리는 철저히!)</li><li>업무 내용 <b>촬영 및 전송 금지</b> (업무는 업무용 PC로만!)</li></ul></div>
+</div></div>
+
+<div class="card"><h4><span class="pg">정보 p.18~20</span>클린 데스크 — "어떤 부분이 잘못 되었을까요?"</h4>
+<ul><li>서랍이나 캐비닛은 <b>꼭! 잠그고 열쇠는 방치하지 않아요</b> (사진: 서랍에 꽂힌 열쇠)</li><li>계정 비밀번호 등이 노출되지 않게 주의 — <b>포스트잇에 써 놓기 금지!</b> (사진: "Account Password / Email-1234 / Net-ABCD")</li><li>자료는 방치하지 말고 <b>사용 후 파쇄</b> (사진: 구겨진 종이)</li></ul>
+<p>"퇴근할땐 몸과 마음을 가볍게! 모든 자료와 근심은 사무실에 두고 가벼운 마음으로 퇴근하세요!"</p></div>
+
+<div class="card"><h4><span class="pg">정보 p.21~23</span><span class="star">★</span>입조심! 손조심! — 회사내용 언급주의</h4>
+<ul><li>입조심(재연 영상 '나비효과'): <b>외부 식사 자리에서의 대화유출</b> / <b>루머 생성</b>(사내 카페)</li>
+<li>손조심: 동기 단톡방 "우리팀 공중분해 된대.. 망함" → "진짜 구조조정 인가?" → "희퇴?!" → "우리회사 그렇게 힘든거야??" (루머 확산) / 이직한 선배 "A제품 성분 좀 알려줄래?" "우리 사이에 비밀이 어딨어~" "담주에 맛있는 소고기 쏜다~!" → "선배님이니깐 믿고 말씀드려요!" (유출)</li></ul>
+<ol><li>업무상 취득한 <b>회사, 고객사, 협력사</b> 정보 <b>누설금지!</b> — 단 한번의 언급으로 <b>기업 이미지 손상 및 대규모 손해비용</b> 발생 가능</li>
+<li>개인의견이 회사의견으로 <b>오인되지 않도록 주의!</b> — 소속을 밝히고 게시한 나의 글이 회사의 의견으로 오인받을 수 있음을 인지, 논란 소지가 있는 <b>개인의견은 게시금지</b></li>
+<li>업무 유관자 외 타인에게 <b>공유금지!</b> — 특히, <b>관계사 동기들에게도 조심!</b> 메신저 등을 통해 전달된 내용이 <b>각색, 재배포</b>되는 경우 발생</li></ol></div>
+
+<div class="card"><h4><span class="pg">정보 p.24</span><span class="star">★</span>마지막 당부사항</h4>
+<ol><li>개인정보유출, 침해 사고, 핵심기술 유출 등의 보안 사고 발생 시, <b>회사 과징금 부과, 개인 형사 처벌</b>과 같은 법적인 제재가 동반되므로 각별히 주의!</li>
+<li>회사가 통제하지 않는다고 허용되는 부분이라고 생각하는 것은 <b>오해!</b> 애매하거나 잘 모르면 문의하고, <b>사고(징후) 발생시 부서장 보고 및 보안 부서에 즉시 신고!</b></li>
+<li>사고 발생시, <b>PC/모바일 기기 포렌식</b> 등 사고조사에 적극적으로 협조 필요! 사고 경위를 제대로 파악되는 것이 <b>임직원 스스로를 보호하는 방법!</b></li></ol></div>
+
+<!-- =============== 2 =============== -->
+<h2 class="sec" id="s2"><span class="n">2</span>출제 지도: Compliance &amp; Ethics (39장)</h2>
+<p class="lead">구성: Step 1 컴플라이언스의 중요성 → Step 2 주요 쟁점(Ⅰ 공정거래 · Ⅱ 반부패 · Ⅲ 지식재산권 · Ⅳ 자본시장 관련 · Ⅴ 전략물자) → Step 3 준수 방법. 표지는 'Compliance Team'.</p>
+
+<div class="card"><h4><span class="pg">C&amp;E p.2~3</span><span class="star">★</span>컴플라이언스는 왜 중요할까요?</h4>
+<ul><li><b>전통적 의미의 Compliance</b>: 법령준수 · 내부통제 · 윤리경영</li>
+<li>→ <b>Global Standard</b>, 기업에 대한 기대치 상승 →</li>
+<li><b>오늘날의 Compliance</b>: 기업이 단순히 법을 지키는 것에 그치지 않고 <b class="k">적극적으로 윤리적인 행동을 하는 것</b>을 의미 = 법령준수·내부통제·윤리경영 + <b>'Ethics and Compliance Program' 기업윤리를 포괄</b></li>
+<li>"법규 위반이 발생하지 않도록 <b class="k">사전에 예방하는 것이 중요</b>"</li></ul></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.4</span><span class="star">★</span>준법경영 미비에 따른 리스크</h4>
+<div class="tbl"><table><tr><th>회사 평판 Risk</th><th>임직원 처벌</th><th>기관 제재</th></tr>
+<tr><td>언론 보도 등을 통한 신뢰 저하</td><td>형사 처벌, 과태료, 과징금</td><td>벌금, 과징금, 인·허가 및 수주 제한</td></tr></table></div>
+<div class="trap"><div class="t">함정</div>'과징금'은 임직원 처벌과 기관 제재 <b>둘 다</b>에 있어요. '벌금'과 '인·허가·수주 제한'은 기관 제재에만, '과태료'는 임직원 처벌에만 있어요.</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.5~7</span>최근 주요 법률 환경</h4>
+<ol><li>"경영 환경이 어려운 지금이 <b>준법 Risk 취약</b>" — 현장에서 성과를 위한 유혹에 항상 노출</li>
+<li>"경기 불황에 따른 <b>법 집행 강화</b>" — 각국 규제당국은 <b>세수 확보 및 자국기업 보호 수단</b>으로 활용 / 경영 환경이 어려워진 <b>거래선들의 제보 증가</b></li>
+<li>"<b>기업 평가 기준의 변화</b>" — 재무 성과 중심 → 준법·환경·윤리 포괄 / 주주뿐만 아니라 소비자, 임직원, 지역사회 등 <b>이해관계자 전체</b>를 고려</li></ol></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.9</span><span class="star">★</span>회사와 관련된 주요 Compliance 이슈</h4>
+<div class="tbl"><table><tr><th>분야</th><th>항목 (<b style="color:var(--blue)">파란색</b> = 슬라이드에서 강조 = 뒤에서 자세히 다룬 주제)</th></tr>
+<tr><td>공정거래</td><td><b style="color:var(--blue)">부당한공동행위(담합) 금지</b> · 재판매가격유지행위 제한 · <b style="color:var(--blue)">불공정거래행위 금지</b></td></tr>
+<tr><td>부패방지</td><td><b style="color:var(--blue)">뇌물제공 금지</b> · <b style="color:var(--blue)">제3자 활용 부당한 지급 금지</b></td></tr>
+<tr><td>지식재산권</td><td><b style="color:var(--blue)">영업비밀 유출·침해 금지</b> · S/W 및 폰트 불법 사용 금지 · <b style="color:var(--blue)">생성형 AI 개발 및 사용 주의</b></td></tr>
+<tr><td>통상</td><td><b style="color:var(--blue)">전략물자 규정 준수</b> · 관세 및 원산지 규정 준수</td></tr>
+<tr><td>소비자보호</td><td>제품 환경 및 안전 준수 · 표시 및 광고 공정화 · 개인정보보호 (강조 없음)</td></tr>
+<tr><td>기타</td><td><b style="color:var(--blue)">미공개중요정보 이용 금지</b> · 공시 규정 준수</td></tr></table></div>
+<div class="tip"><div class="t">🔸 암기 팁</div>6분야 순서 "<b>공·부·지·통·소·기</b>(공부 지통 소기)". 소비자보호만 강조 항목이 없어요.</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.10~13</span><span class="star">★</span>Ⅰ 공정거래 — 1. 부당한공동행위금지 | 담합</h4>
+<ul><li>담합 또는 <b>카르텔</b>로 불리며, 상호간의 경쟁을 회피하기 위해 <b class="k">경쟁사와 직·간접적으로 가격, 생산량 등을 합의하거나 정보를 교환</b>하는 행위</li>
+<li>"<b>민감한 정보를 교환하는 행위 자체도 담합의 유형에 해당</b>"</li>
+<li>담합 대상 그림: <b>가격, 생산량, 판매지역, 거래조건, 입찰가격</b></li>
+<li><b>성립요건</b>: 계약, 동의서 등과 같은 명시적 합의뿐만 아니라 사업자간의 <b>양해와 같은 묵시적 합의</b>까지 포함 / <b>당초부터 합의에 따를 의사가 없이 겉으로만 합의한 경우도 담합이 성립</b></li>
+<li><b>담합에 대한 규제</b>: 시정조치 및 과징금 (* 위반행위 기간 동안 관련 매출액의 <b class="k">20% 한도</b> 내 부과) / 회사에 대한 형사처벌뿐만 아니라 담합과 관련된 모임이나 업무에 <b>직접 관여한 임직원</b>에 대한 형사처벌도 <b>늘어나는 추세</b></li></ul>
+<p><b>담합 사례 (p.12)</b> — 공정거래위원회, 독일 승용차 제조사들의 기술 담합 행위 제재</p>
+<ol><li><b>질소산화물 배출 허용 기준 규제 강화</b> — 4개 승용차 제조사들은 배출가스에 요소수를 공급해 질소산화물을 정화하는 배출가스 저감 장치를 차량에 탑재</li>
+<li><b>요소수 사용이 증가할수록 원가 상승 문제 발생</b> — '질소산화물을 항상 최대로 저감할 필요는 없다'는 <b>공감대를 형성</b>하고, 저감 장치 개발 관련 <b>정기 모임</b>에서 요소수 분사량을 줄이는 <b>소프트웨어를 도입하기로 합의</b></li>
+<li><b>가격이나 수량이 아닌 기술에 대한 합의</b> — 기술에 대한 사업자들의 합의를 담합으로 제재한 <b>최초 사례</b></li></ol>
+<p>→ 공정거래위원회는 <b class="k">시정명령 및 과징금 총 423억 원</b> 부과</p>
+<p><b>담합 리스크 예방 가이드 (p.13)</b> — 경쟁사와의 정보 교환 자체가 위험할 수 있으므로 <b>면담, 화합, 의사 연락은 하지 않는 것이 최선</b> / 경쟁사 정보수집은 인터넷과 같은 공개된 경로 등 <b>합법적인 방법을 통해서만</b></p>
+<ol><li>경쟁사가 참석하는 협회, 컨퍼런스 및 미팅은 그 모임의 <b>목적, 주제, 내용, 참석자</b> 등을 사전에 정확히 확인하고 <b>적법한 목적일 경우에만 참석</b></li>
+<li>불가피한 협회 등 모임에서는 사전에 정해진 의제에 대해서만 논의하고, 문제 소지가 있는 논의가 진행될 경우 명시적으로 <b>반대 의견을 표명</b>하고 <b>자리를 떠날 것</b> (* <b>회사 복귀 후 서면으로 해당 내용 기록</b>)</li>
+<li><b>산업 협회, 거래선 등 제3자</b>를 통해 경쟁사의 <b>민감한 정보</b>를 요청하거나 수집하는 행위 <b>금지</b> (* 가격, 비용, 공급량, 거래조건, 고객, 마케팅 전략, 연구 및 개발 프로젝트 등)</li></ol>
+<div class="tip"><div class="t">🔸 암기 팁</div>담합 대상 5개 "<b>가·생·판·거·입</b>(가생판거입)". 모임 대처 3단계 "<b>반대 → 퇴장 → 서면</b>".</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.14~16</span><span class="star">★</span>Ⅰ 공정거래 — 2. 불공정거래행위금지 | 부당지원</h4>
+<ul><li>부당하게 <b>특수관계인 또는 다른 회사</b>에 <b>자금, 자산, 상품, 인력</b> 등을 지원하거나 <b>부당한 거래 단계를 추가</b>하여 지원하는 행위</li>
+<li>주로 기업집단 내부 계열회사간 거래에서 문제되므로 <b class="k">'부당 내부거래'</b>라 칭함</li>
+<li>유형① 특수관계인 또는 다른 회사에 자금·자산·상품·인력 등을 <b>제공</b>하거나 <b>상당히 유리한 조건으로 거래</b>하는 행위</li>
+<li>유형② 다른 사업자와 직접 상품, 용역을 거래하면 상당히 유리함에도 불구하고 거래상 <b>실질적인 역할이 없는 특수관계인</b>이나 <b>다른 회사를 매개</b>로 거래하는 행위 (이른바 <b class="k">통행세 거래</b>) — 그림: 매출 → [역할 없음, 통행세] → 매출</li>
+<li>※ <b>사익편취행위규제</b>: 일반적인 부당지원행위와는 <b>별개로</b> <b>총수가 있는 공시대상기업집단</b> 소속 회사가 <b>특수관계인</b> 또는 특수관계인이 <b>일정비율 이상 보유한 계열회사 및 그 자회사</b>에게 이익을 주는 행위 규제</li></ul>
+<p><b>부당지원행위 사례 (p.15)</b> — 태광 소속 계열회사들의 사익편취 행위 제재</p>
+<ol><li>총수일가 소유 회사인 <b>휘슬링락CC</b>가 생산한 <b>김치를 고가에 구매</b>토록 함 — 휘슬링락CC 전체 실적이 악화되자 이를 개선하기 위해 각 계열사에 김치 <b>단가를 결정하고 구매 수량까지 할당</b> (총 <b class="k">512톤, 약 96억 원</b> 어치)</li>
+<li>총수일가 소유회사인 <b>메르뱅</b>으로부터 대량의 <b>와인</b>을 구매토록 함 — 메르뱅은 총수일가가 <b>100% 출자</b>하여 설립한 회사, <b>그룹 경영기획실</b>은 각 계열사에 <b>임직원 명절 선물</b> 등으로 <b>합리적 고려나 비교 과정 없이</b> 메르뱅 와인을 구매하여 지급할 것을 지시 (총 <b class="k">46억 원</b> 어치)</li>
+<li><b>총수일가에 대한 부당한 이익 제공</b> — 계열사들의 김치, 와인 구매를 통해 총수일가에 <b class="k">최소 33억 원</b> 이익 제공 (총수일가에 배당, 급여 등으로 지급) → 사익편취 행위</li></ol>
+<p>→ 공정거래위원회는 <b class="k">과징금 22억 원</b> 부과하고 <b>법인 및 총수 등 고발</b></p>
+<p><b>부당지원행위 리스크 예방 가이드 (p.16)</b> — 계열회사와 거래할 때에는 거래 조건 등에 대한 <b>합리적 고려 및 다른 사업자와 비교</b> 후 진행하고, 검토 내용에 대한 <b>증거 자료(금액 산출 자료 등)를 보관</b></p>
+<ol><li>합리적 검토 없이 <b>관행적으로 진행하는 계열사와의 수의계약 거래 금지</b></li><li>계열사와의 거래 시 거래조건 등을 합리적으로 검토해야 하며, <b>다른 사업자와 충분히 비교한 후 진행</b></li><li>계열사와 수의계약 시 <b>내부거래 심의</b> 등 회사 프로세스를 준수</li></ol></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.17~18</span><span class="star">★</span>Ⅱ 반부패 — 1. 해외 | 미국 해외부패방지법</h4>
+<ul><li>Foreign Corrupt Practices Act ; <b>FCPA</b></li>
+<li>목적: 미국 기업의 <b class="k">외국 공무원에 대한 뇌물 행위 및 회계 부정 행위</b>를 규제하는 법</li>
+<li>대상: 미국 기업 및 <b class="k">일정한 요건을 갖춘 외국 기업</b>에 대해서도 적용</li>
+<li>요건: 첫째, 미국 내 <b>자회사</b>와 함께 부패 행위 실행 / 둘째, 미국 내 <b>에이전시</b>를 통해 부패 행위 실행 / 셋째, 미국 <b>은행</b>을 통해 뇌물 송금 / 넷째, 미국 영토에서 관련 <b>회의</b> 개최 / 다섯째, 미국에서 <b>증권</b>을 발행</li></ul>
+<div class="tip"><div class="t">🔸 암기 팁</div>요건 5개 순서 "<b>자·에·은·회·증</b>(자에은회증)".</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.19~20</span><span class="star">★</span>Ⅱ 반부패 — 2. 국내 | 한국 청탁금지법</h4>
+<ul><li>제정 의의: <b>부정청탁 및 금품 등 수수의 금지에 관한 법률</b>로 <b class="k">2016년 9월</b> 시행되었으며, <b>기존 형법이 규제하는 뇌물죄보다 광범위</b>하게 부패 행위를 규제</li>
+<li><b>부정청탁 금지</b> + <b>금품 등 수수 금지</b> → 대상: <b>공직자 등</b></li>
+<li>공직자 등: <b>공공기관·공직유관단체 임직원</b>, <b>공무원</b>, <b>언론사 임직원, 국공립·사립학교 교직원</b> + <b>공무수행사인</b> + <b>배우자</b></li>
+<li>* 공직유관단체: 정부가 출자하거나 인사에 개입하는 단체 / * 공무수행사인: 공공기관의 의사결정 등에 참여하는 민간인 또는 기업</li></ul>
+<p><b>금품 등 수수 금지 (p.20)</b>: 공직자에 대한 금품등 수수는 금지되나, 예외적으로 <b>원활한 직무수행 및 사교·의례·부조 목적</b>으로 제공하는 음식물·선물·경조사비 허용</p>
+<div class="tbl"><table><tr><th>음식물</th><th>선물</th><th>경조사비</th></tr>
+<tr><td><b>5만 원 이하</b><br>식사, 다과, 주류, 음료 모두 포함</td><td><b>5만 원 이하</b><br>금전, 유가증권(상품권* 제외)을 제외한 일체의 물품<br>*상품권: 커피 기프티콘, 공연관람권 등<br>*농수산물·가공품은 <b>15만 원 이하</b></td><td><b>5만 원 이하</b><br>결혼과 장례에 한정<br>생일, 돌, 집들이, 승진, 전보 등은 경조사 아님<br>*조화·화환은 <b>10만 원 이하</b></td></tr></table></div>
+<p>다만, <b class="k">특정 현안이 진행 중인 경우에는 위 한도의 음식물·선물·경조사비 제공 모두 금지</b> (* 특정 현안: 공정위의 조사, 소방서의 사업장 점검, 조사자와 피조사자, 평가자와 피평가자의 관계 등)</p>
+<div class="trap"><div class="t">함정: "유가증권(상품권 제외)을 제외한 일체의 물품"</div>이중 부정이라 헷갈려요. 유가증권은 선물에서 빠지지만, 그중 상품권은 예외라서 <b>상품권은 선물에 들어가요</b>. 금전은 선물이 아니에요.</div>
+<div class="tip"><div class="t">🔸 암기 팁</div>"<b>5·5·5, 농 15, 화 10</b>". 경조사는 '<b>결혼·장례 둘뿐</b>', 나머지 축하는 다 아님.</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.21</span><span class="star">★</span>부패 리스크 예방 가이드</h4>
+<p>거래 상대방 및 공직자에게 <b class="k">금품, 편의를 제공하는 행위는 원칙적으로 금지</b></p>
+<ol><li><b>부정한 사업상의 이익</b>을 목적으로 거래 상대방 및 공직자에게 <b>직접 또는 제3자를 통해</b> 금품등을 <b>제공·제안·약속</b>하는 행위 금지</li>
+<li>공직자에 대한 <b>선물·접대·기부·후원</b>은 각 사의 프로세스를 준수하고 <b>Compliance팀 검토</b></li>
+<li><b>중개인, Agent, 협력사</b> 등 제3자의 부패 행위는 <b>회사의 행위로 간주</b>되므로 각별한 주의 및 프로세스 준수 필수</li></ol>
+<div class="trap"><div class="t">함정</div>'제공·제안·<b>약속</b>' 3가지 모두 금지예요. 실제로 주지 않고 약속만 해도 금지 행위예요.</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.22~25</span><span class="star">★</span>Ⅲ 지식재산권 — 1. 영업비밀 보호</h4>
+<ul><li>정의(p.23): 영업비밀은 공공연히 알려져 있지 않고 <b>독립된 가치</b>를 지니는 것으로서 <b class="k">비밀로 관리된</b> 생산방법, 판매방법, 그 밖에 영업 활동에 유용한 기술상 또는 경영상의 정보</li>
+<li><b>Two-way 영업비밀 관리</b>: 자사 영업비밀 <b>유출</b>(전·현직 직원에 의한 유출, 제3자에 의한 유출 → 기술·투자비용 상실, 침해품 저가공략·시장잠식, 경영상 취약점·전략 노출) ↔ 타사 영업비밀 <b>부정유입</b>(경력직 직원 통한 유입, 부주의한 외부 정보 수집·저장 → 수사·구속·압수수색·처벌, 손해배상책임, 회사 책임·이미지 실추)</li>
+<li>영업비밀 유형: <b>기술 정보</b>(제품 설계도, 기계 설비 및 장비, 생산 및 제조 방법, 연구개발정보, <b>실패한 실험 데이터</b> 등) / <b>경영 정보</b>(재무관리 및 경영분석정보, 경영전략·신규투자·신제품개발 등 주요 계획, 마케팅 판매 계획 등)</li></ul>
+<div class="trap"><div class="t">함정: 영업비밀 정의가 두 과목에서 조금 달라요</div>정보보호 p.6은 '독립된 <b>경제적</b> 가치' + '업무 관련 제3자로부터 알게 된 정보도 포함'. C&amp;E p.23은 '독립된 가치' + '<b>비밀로 관리된</b>'. 공통 핵심은 <b>비공지성(공공연히 알려지지 않음) + 독립된 가치</b>.</div>
+<p><b>영업비밀 침해 사례 (p.24)</b> — 미국 국제무역위원회(ITC), SK이노베이션 조기 패소 예비 결정 및 LG화학(* 現 LG에너지솔루션) 최종 승소 판정</p>
+<ul><li>'17~'18년 LG화학 <b>전지사업본부</b> 직원 <b class="k">100여 명</b>이 SK이노베이션으로 <b>대거 이직</b></li>
+<li>SK이노베이션은 이직자 <b>입사 지원 서류</b>에 <b>전기차 배터리 관련 프로젝트 경험, 핵심 공정 기술</b> 등을 적도록 함</li>
+<li>이직한 직원들이 LG 사내 시스템에서 관련 문서를 다수 <b>다운로드</b>한 정황도 발견</li>
+<li>LG화학 → 영업비밀 침해로 <b>ITC에 제소</b> → SK이노베이션, 영업비밀 침해 소송 제기된 <b>다음 날 사내 메일을 통해 관련 자료 삭제 지시</b> → "<b>의도적이고 광범위한 증거인멸</b>"</li>
+<li>메일 화면(Tuesday, April 30, 2019, 제목 "FW: [긴급] LG화학 소송 건 관련", Importance: High): 각자 PC, 보관메일함, 팀룸에 경쟁사 관련 자료는 모두 삭제, ASAP / 특히 SKBA는 더욱 세심히 / PC 검열 및 압류 들어올 수도 / 본 메일도 조치 후 삭제</li>
+<li>ITC, <b>별도의 심리 절차 없이</b> LG화학이 주장하는 <b>영업비밀 침해 전부를 인정</b></li>
+<li>결과: SK가 LG에 <b class="k">2조 원 상당 배상금</b>을 지급하는 조건으로 <b>국내외 모든 쟁송을 취하</b>하기로 합의</li></ul>
+<p><b>영업비밀 리스크 예방 가이드 (p.25)</b> — <b class="k">경력 입사 후 이전 직장의 영업비밀을 PC에 보관하거나 업무에 활용하는 행위 금지</b></p>
+<ol><li>다른 회사 정보는 공개된 범위 내에서 <b>적법한 경로를 통해 수집</b>하고, 시장 조사 기관, 언론 보도 등 적법하게 수집된 자료라도 <b>반드시 출처 표시</b></li>
+<li><b>거래선, 협력사 등을 통한 경쟁사 정보 수집은 유의</b>해야 하며, 입수 정보의 <b>영업비밀 해당 여부, 입수 경로, 비밀유지의무 부담 여부</b> 등을 확인</li>
+<li>다른 회사와 체결한 <b>비밀유지협약(NDA)</b> 의무 이행하고, <b>업무상 필수 관련자에 한해</b> 자료 공유 (타 사업부 또는 제3자에게 공유 금지)</li></ol>
+<div class="tip"><div class="t">경력직 본인에게 직결</div>"경력 입사 후 이전 직장 자료" 문항은 경력입문교육에서 특히 강조할 가능성이 높아요. 이전 직장 자료는 <b>보관도, 활용도</b> 금지예요.</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.26~28</span><span class="star">★</span>Ⅲ 지식재산권 — 2. 생성형 AI 개발 및 사용</h4>
+<ul><li>정의: 생성형 AI는 <b>대규모 데이터와 패턴을 학습</b>하여 이용자의 요구에 따라 텍스트, 이미지, 영상물 등 <b>새로운 결과를 만들어 내는</b> 인공지능 기술</li>
+<li>발생할 수 있는 이슈 5가지(그림): <b>저작권 침해</b>("이것도 내꺼.. 저것도 내꺼..") · <b>개인정보 유출</b>("OOO씨는 □□□□에 거주중이시죠?") · <b>허위 조작 정보 제공</b>("사과는 빨갛다 → 노랗다") · <b>사회적 편견이 내포된 정보 제공</b> · <b>딥페이크(첨단조작기술) 오남용</b></li>
+<li>"생산성과 효율성을 가져오는 편리하고 혁신적인 기술이지만, 부정적인 영향 또한 끼칠 수 있으므로 각별히 주의"</li></ul>
+<div class="grid"><div><b>〈개발〉시 주의 3가지 (p.27)</b><ol><li>상용화 AI 모델 개발을 위한 학습 데이터 활용 전 <b>데이터 활용 검토 프로세스 준수</b></li><li>결과물이 법에 위반되거나 사회통념상 부적절한 내용을 포함하지 않도록 <b>지속적으로 점검하고 수정</b></li><li>수집·학습 데이터가 <b>타인의 저작권 또는 개인정보를 침해하지 않도록</b> 유의</li></ol></div>
+<div><b>〈사용〉시 주의 2가지 (p.28)</b><ol><li>결과물에 부정확하거나 부적절한 정보가 없는지 <b>검증하고 이용</b></li><li>타인의 <b>영업비밀 또는 저작권</b>을 침해하거나, 법에 위반되거나 사회통념상 부적절한 내용을 <b>입력하지 않도록</b> 유의</li></ol></div></div>
+<div class="trap"><div class="t">함정</div>개발 시 ③은 '저작권 또는 <b>개인정보</b>', 사용 시 ②는 '<b>영업비밀</b> 또는 저작권'이에요. 대상이 서로 달라요.</div>
+<div class="tip"><div class="t">🔸 암기 팁</div>이슈 5개 "<b>저·개·허·편·딥</b>". 개발 3 / 사용 2 → "<b>개발은 셋, 사용은 둘</b>".</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.29~31</span><span class="star">★</span>Ⅳ 자본시장 관련 — 미공개중요정보 이용</h4>
+<ul><li>자본시장법은 <b>투자자 보호</b> 등을 목적으로 <b>상장회사</b>를 규제: ✓ 임직원의 <b>미공개중요정보 이용 행위 금지</b> ✓ 사업보고서 등 각종 공시 자료에 <b>허위기재 금지</b></li></ul>
+<p><b>사례 (p.30)</b>: 한미약품의 <b>악재성</b> 미공개정보 이용하여 <b>손실 회피</b>한 <b class="k">14명</b>에 과징금 부과</p>
+<ul><li>미공개 정보: 한미약품 <b>신약 수출 계약 해지</b> / 공시 이후 주가 <b class="k">62만 원 → 42만 원</b></li>
+<li>[내부자] 한미약품 직원 갑(甲) → [1차 정보수령자] 한미사이언스 직원 을(乙) <b>[실형 선고]</b></li>
+<li>을 → [2차] 을의 지인 A → [3차] A의 동창 B → [4차] B의 후배 C → [5차] C의 직장동료 D</li>
+<li>을 → 한미약품 직원 E → E의 회사동료 I → I의 회사동료 J / 을 → 을의 가족 G, H / 을 → 을의 회사동료 F</li>
+<li>"어떤 방법으로든 공개되지 않은 내부정보를 이용하여 주식을 거래하면 <b>형벌 또는 과징금</b> 대상!" / "정보를 제공한 사람과 1차 수령자 이외에도 <b>2차, 다차 정보수령자 또한 처벌!</b>"</li></ul>
+<p><b>자본시장 관련 리스크 예방 가이드 (p.31)</b> — 자사 관련 금융상품을 거래할 경우 유의</p>
+<ol><li>회사의 미공개중요정보를 이용하여 주식을 거래하는 행위, <b>친인척 등 제3자에게 미공개중요정보를 알려주거나 이용하게 하는 행위</b> 금지</li>
+<li>업무와 관련하여 <b>계열사, 피인수회사, 협력사</b>의 미공개 중요정보를 알게 된 후 해당 회사의 주식을 거래하는 행위 금지 ▶ '협력사'에는 자사와 <b>거래나 계약을 협의 중인 회사까지도 포함</b></li>
+<li><b class="k">6개월 이내</b> 주식을 매매하여 차익을 얻은 경우, <b>내부 정보 이용 여부 불문</b>하고 해당 차익을 회사에 반환</li></ol>
+<div class="trap"><div class="t">함정</div>1차 수령자 '을'은 <b>한미약품이 아니라 한미사이언스</b> 직원이에요. 실형이 선고된 사람도 을이에요. 내부자 갑은 한미약품 직원이에요.</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.32~34</span><span class="star">★</span>Ⅴ 전략물자 — 전략물자 관련 유의사항</h4>
+<ul><li>전략물자를 <b>허가 받지 않고</b> 수출할 경우 <b class="k">우려 국가나 테러단체의 군사력 향상</b>으로 이어질 수 있음</li>
+<li>국제 수출통제 체제: 재래식 무기 <b>WA</b>(Wassenaar Arrangement) · 생화학 무기 <b>AG</b>(Australia Group) · 핵무기 <b>NSG</b> · 미사일 <b>MTCR</b> · 가운데 <b>안보리결의 제1540호</b></li>
+<li>→ <b class="k">약 1,600여 개 품목</b>이 전략물자로 지정되어 있음</li>
+<li>전략물자 종류(그림): <b>IC칩, 계측기, 네트워크 장비(5G), 밸브, 펌프</b></li>
+<li>전략물자 수출 허가(p.34): 수출하고자 하는 <b>물품 및 기술</b>이 전략물자에 해당하는 경우, <b>수출하기 전 정부로부터 수출 허가</b> 필요</li></ul>
+<ol><li>① 전략물자 여부 확인 → 전략물자 해당 → <b>수출 허가 필요</b></li>
+<li>(전략물자 비해당) ② 상황 허가 대상 확인 → 러시아 등 우려 국가와 상황 허가 대상품목 거래 의심 징후가 있는 경우 → <b>상황 허가 필요</b></li>
+<li>(해당사항 없음) ③ 우려 거래자 목록 등재 확인 → 등재 확인 → <b>(일부 우려거래자) 상황 허가 필요, 거래 시 주의를 요함</b></li>
+<li>(미등재) → <b>허가 없이 수출 가능</b></li></ol>
+<p>"전략물자 <b>수출통제(또는 수출입) 담당 인력</b>에게 문의하여 안내 받을 것을 권장"</p>
+<div class="tip"><div class="t">🔸 암기 팁</div><b>N</b>SG = <b>N</b>uclear(핵), <b>M</b>TCR = <b>M</b>issile(미사일), AG = 생화학(호주 그룹), WA = 재래식(바세나르). 허가 확인은 "<b>물자 → 상황 → 사람</b>" 순서.</div>
+<div class="trap"><div class="t">함정</div>①에서 걸리면 '수출 허가', ②③에서 걸리면 '<b>상황 허가</b>'예요. 단어가 달라요.</div></div>
+
+<div class="card"><h4><span class="pg">C&amp;E p.35~39</span><span class="star">★</span>Step 3 준법실천 — Compliance Program</h4>
+<ul><li>미국 Compliance Program: <b>미국 연방양형기준 (제8장)</b> → 기업이 효과적인 준법 감시 프로그램을 보유·실행하는 경우 <b>기업에 대한 형사책임을 감면</b> / <b>Compliance Program 평가지침 (미국 법무부, DOJ)</b> → 검찰이 기업의 Compliance Program 평가 시 고려해야 하는 요소를 정리한 지침</li>
+<li>삼성 Compliance Program: <b>Prevent(예방) · Detect(모니터링) · Respond(사후관리)</b> → 가운데 "<b>법규 위반에 따르는 모든 위험 최소화</b>"</li>
+<li>"체계적인 Compliance Program은 <b>회사와 임직원 모두를 보호</b>"</li>
+<li>p.37: "준법은 <b>지속 가능한 사업을 위한 최선의 방안</b>임을 인식" / 규제 강화 및 시대 변화로 <b>과거에 용인된 행위도 이제는 위법한 행위로 평가</b>될 수 있음</li>
+<li>p.38: "<b>매일의 업무 현장에서 준법을 실천</b>" / <b>위법 행위가 감지될 경우 즉시 Compliance팀에 알려야</b></li>
+<li>p.39: 감사합니다 (SAMSUNG)</li></ul>
+<div class="trap"><div class="t">함정</div>Detect의 한글 표기는 '탐지'가 아니라 <b>'모니터링'</b>, Respond는 '대응'이 아니라 <b>'사후관리'</b>예요.</div></div>
+
+<!-- =============== 3 =============== -->
+<h2 class="sec" id="s3"><span class="n">3</span>함정 노트: 비슷해서 틀리는 것들</h2>
+<div class="tbl card"><table>
+<tr><th>헷갈리는 짝</th><th>정확한 구분</th></tr>
+<tr><td>SKT 1,348억 vs 롯데 810억·예스24 201억</td><td>SKT는 <b>부과됨(역대 최대)</b>, 나머지 둘은 <b>최대 부과 가능</b></td></tr>
+<tr><td>SKT 1조 원 vs 쿠팡 1조 원대</td><td>SKT 1조 = <b>신규가입 중단 등 피해금액 추정</b> / 쿠팡 1조 원대 = 기사 부제의 <b>과징금 위기</b></td></tr>
+<tr><td>25.7% vs 74.3% vs 0.038%</td><td>장비 차단 / 임직원 수신 / 수신 중 악성 포함 가능(39만 건)</td></tr>
+<tr><td>인적 자산 vs 지적 자산</td><td>인적 = 기술·노하우·업무경험·지식 / 지적 = 특허·저작권·상표권·디자인권</td></tr>
+<tr><td>Escort vs Nasca</td><td>Escort = PC통제(Wi-Fi·USB) / Nasca = 문서 암호화</td></tr>
+<tr><td>저장매체 vs 촬영기기</td><td>저장매체 = 노트북·태블릿·USB·SSD·HDD (+E-Book·PDA·게임기·전자사전) / 촬영기기 = 디카·필름카메라·블랙박스·폴라로이드</td></tr>
+<tr><td>휴대폰: 스티커 vs MDM/EMM</td><td>기본은 보안 스티커, "매번 귀찮고 불편하다면" MDM·EMM 설치</td></tr>
+<tr><td>개인별 발신·비밀참조 vs 부서장 승인</td><td>외부 <b>수신인</b> 1명 이상 → 개인별/비밀참조 / 외부로 <b>첨부파일</b> → 부서장 승인</td></tr>
+<tr><td>PC 분실 vs 사고(징후) vs 위법 행위</td><td>부서장 + <b>보안 담당자</b> / 부서장 보고 + <b>보안 부서</b> / 즉시 <b>Compliance팀</b></td></tr>
+<tr><td>공직자 접대 검토 vs 전략물자 문의</td><td>Compliance팀 검토 / 수출통제(수출입) 담당 인력</td></tr>
+<tr><td>S호텔 vs T경쟁사 이직자</td><td>'23.1 부주의, 168명, 과태료·언론 / '23.10 고의, 의료비 영수증 위장, 징계 중 퇴직·형사 고소</td></tr>
+<tr><td>회의: 녹음 vs 플랫폼</td><td>스마트폰 녹음·반출 <b>금지</b> / 외부 솔루션(Zoom·Meet·Teams)은 <b>지양</b>, Knox Meeting 활용</td></tr>
+<tr><td>담합(공동행위) vs 부당지원(불공정거래)</td><td>상대가 경쟁사 vs 특수관계인·계열사 / 과징금 20% 한도는 담합 슬라이드</td></tr>
+<tr><td>부당지원 vs 사익편취</td><td>사익편취는 일반 부당지원과 <b>별개</b>, 총수 있는 공시대상기업집단 대상</td></tr>
+<tr><td>423억 vs 22억</td><td>독일차 기술 담합 / 태광 사익편취(+법인·총수 고발)</td></tr>
+<tr><td>96억 vs 46억 vs 33억</td><td>김치(512톤) / 와인(메르뱅) / 총수일가가 얻은 최소 이익</td></tr>
+<tr><td>휘슬링락CC vs 메르뱅</td><td>김치 / 와인(총수일가 100% 출자)</td></tr>
+<tr><td>상품권 vs 유가증권 vs 금전</td><td>상품권 = 선물 포함 / 유가증권·금전 = 선물 제외</td></tr>
+<tr><td>15만 vs 10만</td><td>농수산물·가공품 선물 / 조화·화환</td></tr>
+<tr><td>공직유관단체 vs 공무수행사인</td><td>정부 출자·인사 개입 단체 / 공공기관 의사결정 참여 민간인·기업</td></tr>
+<tr><td>FCPA 대상</td><td>미국 기업 + <b>일정 요건 갖춘 외국 기업</b>(한국 기업도 해당 가능)</td></tr>
+<tr><td>ITC vs DOJ</td><td>ITC = 미국 국제무역위원회(LG–SK 판정) / DOJ = 미국 법무부(Compliance Program 평가지침)</td></tr>
+<tr><td>제8장 vs 제1540호</td><td>미국 연방양형기준 / 유엔 안보리결의(전략물자)</td></tr>
+<tr><td>수출 허가 vs 상황 허가</td><td>전략물자 해당 시 / 상황허가 대상·우려거래자 해당 시</td></tr>
+<tr><td>AI 개발 3 vs 사용 2</td><td>개발 ③ 저작권·<b>개인정보</b> / 사용 ② <b>영업비밀</b>·저작권 입력 금지</td></tr>
+<tr><td>2023.9.27 vs '23.1 / '23.10</td><td>챗GPT 기사 / S호텔 / T경쟁사 이직자</td></tr>
+<tr><td>2016년 9월 vs 2025년 6월 9일</td><td>청탁금지법 시행 / 예스24 랜섬웨어</td></tr>
+</table></div>
+
+<!-- =============== 4 =============== -->
+<h2 class="sec" id="s4"><span class="n">4</span>숫자 전수표</h2>
+<p class="lead">두 과목 슬라이드에 나온 숫자를 전부 모았어요. 오른쪽 칸을 가리고 왼쪽만 보고 말해 보세요.</p>
+<div class="czbar"><button class="b p" onclick="toggleNumCol()">설명 칸 가리기/보이기</button></div>
+<div class="card tbl"><table id="numtbl">
+<tr><th>숫자</th><th>의미</th><th>출처</th></tr>
+<tr><td class="num">1,348억</td><td>SKT 과징금(역대 최대, 부과)</td><td>정보 p.2·4</td></tr>
+<tr><td class="num">83.5만 명</td><td>SKT 해킹사고 후 이탈자</td><td>정보 p.4</td></tr>
+<tr><td class="num">1조 원 이상</td><td>SKT 신규가입 중단 등 피해금액(추정)</td><td>정보 p.4</td></tr>
+<tr><td class="num">19일</td><td>SKT 유심해킹 후 대국민 사과까지(기사 부제)</td><td>정보 p.3</td></tr>
+<tr><td class="num">2021년</td><td>SKT 해킹 공격이 시작된 해(기사)</td><td>정보 p.3</td></tr>
+<tr><td class="num">810억</td><td>롯데카드 최대 과징금(가능)</td><td>정보 p.4</td></tr>
+<tr><td class="num">16만 명</td><td>롯데카드 해킹 후 한 달 해지</td><td>정보 p.4</td></tr>
+<tr><td class="num">180억</td><td>롯데카드 재발급 등 조치 집행</td><td>정보 p.4</td></tr>
+<tr><td class="num">297만 명</td><td>롯데카드 개인정보 유출(28만+47만+222만)</td><td>정보 p.2·3</td></tr>
+<tr><td class="num">2자리</td><td>롯데카드 28만 명 유출 정보 중 비밀번호</td><td>정보 p.3</td></tr>
+<tr><td class="num">201억</td><td>예스24 최대 과징금(가능)</td><td>정보 p.4</td></tr>
+<tr><td class="num">4일</td><td>예스24 서비스 마비</td><td>정보 p.4</td></tr>
+<tr><td class="num">48억</td><td>예스24 해커에 지불(추정)</td><td>정보 p.4</td></tr>
+<tr><td class="num">2025.6.9</td><td>예스24 랜섬웨어 공격일</td><td>정보 p.3</td></tr>
+<tr><td class="num">3,370만 개</td><td>쿠팡 유출 계정</td><td>정보 p.2·3</td></tr>
+<tr><td class="num">3.8건</td><td>기업 해킹 하루 평균</td><td>정보 p.3</td></tr>
+<tr><td class="num">6,447건</td><td>2021년~올해 8월 기업 대상 해킹</td><td>정보 p.3</td></tr>
+<tr><td class="num">5개</td><td>보호해야 할 자산 분류</td><td>정보 p.5</td></tr>
+<tr><td class="num">제5조</td><td>비밀유지계약서: 보안시스템 등을 통한 이력수집 및 활용 동의</td><td>정보 p.6</td></tr>
+<tr><td class="num">4개</td><td>MDM/EMM 통제 항목 / 보안SW 분류</td><td>정보 p.8·9</td></tr>
+<tr><td class="num">약 13억 8천만 건</td><td>'25년 외부 유입 메일</td><td>정보 p.10</td></tr>
+<tr><td class="num">25.7%</td><td>보안장비 차단(약 3억 6천만 건)</td><td>정보 p.10</td></tr>
+<tr><td class="num">74.3%</td><td>임직원 수신</td><td>정보 p.10</td></tr>
+<tr><td class="num">39만 건 (0.038%)</td><td>수신 메일 중 악성메일 포함 가능</td><td>정보 p.10</td></tr>
+<tr><td class="num">168명</td><td>S호텔 마케팅 메일 고객('23.1)</td><td>정보 p.13</td></tr>
+<tr><td class="num">1명 이상</td><td>외부 수신인 → 개인별 발신/비밀참조</td><td>정보 p.14</td></tr>
+<tr><td class="num">20초</td><td>Knox 발신 대기(화면 예시)</td><td>정보 p.14</td></tr>
+<tr><td class="num">3건</td><td>챗GPT 입력 사고(2023.9.27 기사)</td><td>정보 p.15</td></tr>
+<tr><td class="num">20%</td><td>담합 과징금 한도(위반기간 관련 매출액)</td><td>C&amp;E p.11</td></tr>
+<tr><td class="num">4개</td><td>기술 담합한 독일 승용차 제조사</td><td>C&amp;E p.12</td></tr>
+<tr><td class="num">423억</td><td>독일차 기술 담합 과징금(+시정명령)</td><td>C&amp;E p.12</td></tr>
+<tr><td class="num">512톤 · 약 96억</td><td>태광 김치(휘슬링락CC)</td><td>C&amp;E p.15</td></tr>
+<tr><td class="num">100%</td><td>메르뱅에 대한 총수일가 출자</td><td>C&amp;E p.15</td></tr>
+<tr><td class="num">46억</td><td>태광 와인(메르뱅)</td><td>C&amp;E p.15</td></tr>
+<tr><td class="num">최소 33억</td><td>태광 총수일가 이익</td><td>C&amp;E p.15</td></tr>
+<tr><td class="num">22억</td><td>태광 과징금(+법인·총수 고발)</td><td>C&amp;E p.15</td></tr>
+<tr><td class="num">5가지</td><td>FCPA 외국 기업 적용 요건</td><td>C&amp;E p.18</td></tr>
+<tr><td class="num">2016년 9월</td><td>청탁금지법 시행</td><td>C&amp;E p.19</td></tr>
+<tr><td class="num">5만 원</td><td>음식물·선물·경조사비 각각</td><td>C&amp;E p.20</td></tr>
+<tr><td class="num">15만 원</td><td>농수산물·가공품 선물</td><td>C&amp;E p.20</td></tr>
+<tr><td class="num">10만 원</td><td>조화·화환</td><td>C&amp;E p.20</td></tr>
+<tr><td class="num">'17~'18년 · 100여 명</td><td>LG화학 전지사업본부 → SK이노 이직</td><td>C&amp;E p.24</td></tr>
+<tr><td class="num">2019.4.30</td><td>SK 자료 삭제 지시 메일 발송일(화면)</td><td>C&amp;E p.24</td></tr>
+<tr><td class="num">2조 원</td><td>SK → LG 배상금(쟁송 취하 합의)</td><td>C&amp;E p.24</td></tr>
+<tr><td class="num">5가지</td><td>생성형 AI 이슈</td><td>C&amp;E p.26</td></tr>
+<tr><td class="num">14명</td><td>한미약품 미공개정보로 손실 회피, 과징금</td><td>C&amp;E p.30</td></tr>
+<tr><td class="num">62만 → 42만 원</td><td>한미약품 공시 후 주가</td><td>C&amp;E p.30</td></tr>
+<tr><td class="num">5차</td><td>한미약품 사례 정보수령자 최대 단계</td><td>C&amp;E p.30</td></tr>
+<tr><td class="num">6개월</td><td>매매 차익 회사 반환 기준</td><td>C&amp;E p.31</td></tr>
+<tr><td class="num">약 1,600여 개</td><td>전략물자 지정 품목</td><td>C&amp;E p.33</td></tr>
+<tr><td class="num">제1540호</td><td>유엔 안보리결의(수출통제)</td><td>C&amp;E p.33</td></tr>
+<tr><td class="num">제8장</td><td>미국 연방양형기준(형사책임 감면)</td><td>C&amp;E p.36</td></tr>
+</table></div>
+
+<!-- =============== 5 =============== -->
+<h2 class="sec" id="s5"><span class="n">5</span>'몇 가지?' 개수 문제 총정리</h2>
+<p class="lead">골든벨에서 자주 쓰는 형식이에요. 개수와 항목을 순서대로 말할 수 있어야 해요.</p>
+<div class="grid">
+<div class="card"><h4>정보보호</h4><ul style="list-style:none;padding:0">
+<li><span class="cnt">5</span>2025 보안사고 기업(뉴스): SKT·쿠팡·KT·롯데카드·예스24</li>
+<li><span class="cnt">3</span>피해 비교 기업: SKT·롯데카드·예스24</li>
+<li><span class="cnt">5</span>보호 자산: 재무·물적·IT·인적·지적</li>
+<li><span class="cnt">3</span>제5조 이력수집 목적: 영업비밀 보호·망 운영·오남용 차단</li>
+<li><span class="cnt">4</span>사내 생활 항목: 신원확인·메일메신저·자료관리·인터넷</li>
+<li><span class="cnt">4</span>MDM/EMM 통제: 테더링·PC연결·카메라·저장장치</li>
+<li><span class="cnt">4</span>보안SW 분류: 백신·PC통제·문서암호화·출력물보안 (프로그램은 5개: V3·Escort·Nasca·SecuPrint·PrintChaser)</li>
+<li><span class="cnt">3</span>악성메일 유형: 개인정보 입력 유도·스크립트 첨부·문서파일 첨부</li>
+<li><span class="cnt">2</span>사칭 메일 확인법: 도메인·공식 로고(사이트)</li>
+<li><span class="cnt">2</span>메일 유출 사례: 부주의(S호텔)·고의(T경쟁사)</li>
+<li><span class="cnt">3</span>외부 메일 준수: 개인메일 금지·개인별/비밀참조·부서장 승인</li>
+<li><span class="cnt">3</span>챗GPT 사고: A 소스코드·B 코드 최적화·C 회의록</li>
+<li><span class="cnt">3</span>출장 유의 / <span class="cnt">3</span>재택 유의</li>
+<li><span class="cnt">3</span>클린데스크: 잠금·포스트잇 금지·파쇄</li>
+<li><span class="cnt">2</span>입조심 사례: 외부 식사 대화 유출·루머 생성</li>
+<li><span class="cnt">3</span>회사내용 언급 원칙: 누설금지·오인주의·공유금지</li>
+<li><span class="cnt">3</span>마지막 당부</li></ul></div>
+<div class="card"><h4>Compliance &amp; Ethics</h4><ul style="list-style:none;padding:0">
+<li><span class="cnt">3</span>Compliance 구성: 법령준수·내부통제·윤리경영</li>
+<li><span class="cnt">3</span>미비 리스크: 평판·임직원 처벌·기관 제재</li>
+<li><span class="cnt">3</span>최근 법률 환경</li>
+<li><span class="cnt">6</span>이슈 분야: 공정거래·부패방지·지식재산권·통상·소비자보호·기타 (세부 항목 15개)</li>
+<li><span class="cnt">5</span>담합 대상: 가격·생산량·판매지역·거래조건·입찰가격</li>
+<li><span class="cnt">2</span>담합 성립요건 / <span class="cnt">2</span>담합 규제</li>
+<li><span class="cnt">3</span>독일차 사례 단계 / <span class="cnt">3</span>담합 예방</li>
+<li><span class="cnt">2</span>부당지원 유형 / <span class="cnt">3</span>태광 사례 / <span class="cnt">3</span>부당지원 예방</li>
+<li><span class="cnt">5</span>FCPA 요건</li>
+<li><span class="cnt">2</span>청탁금지법 금지: 부정청탁·금품수수</li>
+<li><span class="cnt">3</span>금품 예외 항목 / <span class="cnt">4</span>특정 현안 예시</li>
+<li><span class="cnt">3</span>부패 예방</li>
+<li><span class="cnt">2</span>영업비밀 방향: 유출·부정유입 / <span class="cnt">2</span>유형: 기술·경영</li>
+<li><span class="cnt">3</span>영업비밀 예방</li>
+<li><span class="cnt">5</span>생성형 AI 이슈 / <span class="cnt">3</span>개발 시 / <span class="cnt">2</span>사용 시</li>
+<li><span class="cnt">2</span>자본시장법 금지: 미공개정보 이용·허위기재</li>
+<li><span class="cnt">3</span>자본시장 예방</li>
+<li><span class="cnt">4</span>국제 수출통제 체제(+안보리결의 1540호)</li>
+<li><span class="cnt">5</span>전략물자 예시 품목 / <span class="cnt">3</span>수출 허가 확인 단계</li>
+<li><span class="cnt">3</span>삼성 Compliance Program: Prevent·Detect·Respond</li></ul></div>
+</div>
+
+<!-- =============== 6 =============== -->
+<h2 class="sec" id="s6"><span class="n">6</span>사례 해부: 누가·언제·무엇을·결과</h2>
+<div class="card tbl"><table>
+<tr><th>사례</th><th>언제</th><th>무엇을</th><th>핵심 포인트</th><th>결과</th></tr>
+<tr><td>SKT</td><td>2021년부터 공격(기사)</td><td>유심 해킹</td><td>정부 "막을 수 있었던 인재"</td><td>과징금 1,348억(역대 최대), 이탈 83.5만, 피해 1조↑</td></tr>
+<tr><td>롯데카드</td><td>2025</td><td>개인정보 297만 명 유출</td><td>28만 명은 비밀번호 2자리·CVC까지</td><td>최대 810억 가능, 한 달 16만 해지, 조치 180억</td></tr>
+<tr><td>예스24</td><td>2025.6.9</td><td>랜섬웨어</td><td>전사 시스템 마비</td><td>4일 마비, 해커에 48억(추정), 최대 201억 가능</td></tr>
+<tr><td>쿠팡</td><td>기사 2025.12.07</td><td>계정 3,370만 개(이름·전화·주소)</td><td>내부자 해킹 공격</td><td>1조 원대 과징금 위기(기사)</td></tr>
+<tr><td>KT</td><td>2025</td><td>모르는 새 소액결제</td><td>광명 주민 피해, 서버도 해킹</td><td>—</td></tr>
+<tr><td>S호텔</td><td>'23.1</td><td>마케팅 메일 수신자 전체 공개</td><td>부주의, 고객 168명</td><td>과태료, 언론공개</td></tr>
+<tr><td>T경쟁사 이직자</td><td>'23.10</td><td>파일명 의료비 영수증 위장 → 개인 메일 반출</td><td>고의</td><td>징계 중 퇴직, 형사 고소</td></tr>
+<tr><td>챗GPT 3건</td><td>2023.9.27 기사</td><td>A 소스코드 / B 코드 최적화 / C 회의록</td><td>회수 불가, 학습·제공 가능성</td><td>외부 AI 차단, 내부 AI 활용</td></tr>
+<tr><td>독일차 4개사</td><td>—</td><td>요소수 분사량 줄이는 SW 도입 합의</td><td>기술 합의를 담합으로 제재한 최초 사례</td><td>시정명령 + 과징금 423억</td></tr>
+<tr><td>태광</td><td>—</td><td>휘슬링락CC 김치 512톤(96억), 메르뱅 와인 46억</td><td>사익편취, 총수일가 최소 33억 이익</td><td>과징금 22억 + 법인·총수 고발</td></tr>
+<tr><td>LG화학 vs SK이노</td><td>'17~'18 이직, 2019.4.30 메일</td><td>100여 명 이직, 지원서에 핵심기술 기재, 문서 다운로드</td><td>제소 다음 날 자료 삭제 지시 = 증거인멸</td><td>ITC 침해 전부 인정 → SK가 2조 원 배상, 쟁송 취하</td></tr>
+<tr><td>한미약품</td><td>—</td><td>신약 수출 계약 해지(악재) 미공개정보</td><td>갑(한미약품)→을(한미사이언스, 실형)→5차까지</td><td>14명 과징금, 주가 62만→42만</td></tr>
+</table></div>
+
+<!-- =============== 7 =============== -->
+<h2 class="sec" id="s7"><span class="n">7</span>빈칸 채우기 (원문 핵심 문장)</h2>
+<p class="lead">검은 칸을 머릿속으로 채운 뒤 눌러서 확인하세요.</p>
+<div class="czbar"><button class="b p" onclick="czAll(true)">전부 보이기</button><button class="b" onclick="czAll(false)">전부 가리기</button></div>
+<div class="card" id="clozes"></div>
+
+<!-- =============== 8 =============== -->
+<h2 class="sec" id="s8"><span class="n">8</span>플래시카드</h2>
+<p class="lead">카드를 눌러 뒤집고, '알아요'를 누르면 이번 회차에서 빠져요. '몰라요'는 뒤로 다시 돌아와요.</p>
+<div class="card fc-wrap">
+  <div class="czbar"><button class="b p" data-fs="all">전체</button><button class="b" data-fs="정보">정보보호</button><button class="b" data-fs="C&E">C&amp;E</button></div>
+  <div class="fc" id="fc"><div class="fc-in"><div class="fc-f"><small id="fcTag"></small><span id="fcQ"></span></div><div class="fc-b"><small>정답</small><span id="fcA"></span></div></div></div>
+  <div class="fc-meta" id="fcMeta"></div>
+  <div class="czbar"><button class="b" id="fcNo">몰라요</button><button class="b p" id="fcYes">알아요</button></div>
+</div>
+
+<!-- =============== 9 =============== -->
+<h2 class="sec" id="s9"><span class="n">9</span>고난도 문제 + 오답노트</h2>
+<p class="lead">배포용보다 어려운 문제예요. 슬라이드 세부 문구, 두 과목을 섞는 문제, 함정 보기가 들어 있어요. 틀린 문제는 오답노트에 쌓이고 '오답만 풀기'로 다시 풀 수 있어요.</p>
+<div id="hard"></div>
+
+<!-- =============== 10 =============== -->
+<h2 class="sec" id="s10"><span class="n">10</span>D-day 최종 체크리스트</h2>
+<div class="card chk" id="chk"></div>
+
+</main>
+<footer>개인 심화학습용 · 슬라이드 내용 기준 · 2026.12</footer>
+
+<script>
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toggleNumCol(){document.querySelectorAll('#numtbl tr').forEach(r=>{const c=r.children[1];if(c&&c.tagName==='TD'){c.style.color=c.style.color==='transparent'?'':'transparent';c.style.background=c.style.background?'':'#e9ecf3'}})}
+
+/* ---------- 빈칸 ---------- */
+const CLOZE=[
+ "[정보 p.4] 보안사고는 기업의 {손익}에 직접적인 영향을 줄 뿐 아니라 기업의 경영활동 중단 등 {사회적인 신뢰 하락}으로 이어지고 있음",
+ "[정보 p.5] 보안사고 예방을 위해 기업이 보호해야 하는 자산은 기업 내 모든 {유·무형} 자산이 보호 대상임",
+ "[정보 p.5] 회의록과 메일, 업무 대화와 아이디어, 그리고 {나 자신}까지! 내가 다루는 모든 것들이 회사의 중요한 자산",
+ "[정보 p.6] 영업비밀: {공공연히} 알려져 있지 아니하고 {독립된 경제적 가치}를 가지는 것",
+ "[정보 p.6] 제5조 {보안시스템} 등을 통한 {이력수집} 및 활용 동의",
+ "[정보 p.6] 외부로 반출하는 자산·파일에 대해 {보안검색}({차량} 포함)을 실시하거나 보관, 열람, 복사, 암호화 해제, 삭제, 분석 및 복구하는 것에 동의",
+ "[정보 p.7] 사내 자료는 {대외비}이므로 {외부 저장소} 접속/업로드 차단",
+ "[정보 p.8] 입문 시 자동으로 카메라가 차단되는 보안솔루션 {MDM}, {EMM} 설치",
+ "[정보 p.8] 보안봉투 밀봉 또는 보안스티커 부착 후 입문 가능 → 훼손 시 {보안위규}",
+ "[정보 p.9] 보안SW 설치는 {선택}이 아닌 {필수}!",
+ "[정보 p.9] {Nasca}: 내부 문서가 외부에 유출되더라도 열람 불가하도록 문서 파일을 암호화",
+ "[정보 p.10] '25년 외부 유입 메일은 약 {13억 8천만}건이며 이중 {25.7}%가 보안장비에서 차단",
+ "[정보 p.10] 보안 장비에 의한 차단은 {한계}가 있어 악성 메일에 대한 임직원의 각별한 주의가 필요",
+ "[정보 p.11] 이력서 등 문서파일 첨부: MS office 문서 내 {악성 매크로} 실행 악용, '{콘텐츠 사용}' 클릭금지",
+ "[정보 p.14] 외부 수신인 {1명} 이상 포함 시 {개인별 발신} 또는 {비밀참조} 변경 후 발신",
+ "[정보 p.14] 협업 등의 이유로 외부로 첨부파일 전송 시 {부서장} 승인 후 발신 (※ 회사 정책에 따라 {대외자료전송시스템} 활용)",
+ "[정보 p.15] 민감 데이터가 외부 서버에 전송 및 저장되어 {회수}하는 것이 불가능하며 이를 학습하여 {불특정 다수}에게 제공될 가능성 존재",
+ "[정보 p.15] 온라인 미팅 플랫폼은 {Knox Meeting}을 활용할 것 ※ Zoom, Google Meet, MS Teams 등 외부 솔루션 {지양}",
+ "[정보 p.16] 업무용 PC는 항상 {직접 휴대} (탁송, 차량보관 및 공공장소 방치 금지)",
+ "[정보 p.17] 재택 근무는 {자택}에서 수행 / OS, 백신 등 보안 업데이트 {최신화}",
+ "[정보 p.23] 소속을 밝히고 게시한 나의 글이 {회사의 의견}으로 오인받을 수 있음을 인지",
+ "[정보 p.23] 특히, {관계사 동기}들에게도 조심! 메신저 등을 통해 전달된 내용이 {각색}, {재배포}되는 경우 발생",
+ "[정보 p.24] 사고(징후) 발생시 {부서장} 보고 및 {보안 부서}에 즉시 신고!",
+ "[정보 p.24] 사고 경위를 제대로 파악되는 것이 {임직원 스스로를 보호}하는 방법!",
+ "[C&E p.3] 오늘날의 Compliance: 기업이 단순히 법을 지키는 것에 그치지 않고 {적극적으로 윤리적인 행동}을 하는 것을 의미",
+ "[C&E p.3] 법규 위반이 발생하지 않도록 {사전에 예방}하는 것이 중요",
+ "[C&E p.6] 각국 규제당국은 {세수 확보} 및 {자국기업 보호} 수단으로 활용",
+ "[C&E p.11] 민감한 정보를 {교환}하는 행위 자체도 담합의 유형에 해당",
+ "[C&E p.11] 당초부터 합의에 따를 의사가 없이 {겉으로만} 합의한 경우도 담합이 성립",
+ "[C&E p.11] 과징금: 위반행위 기간 동안 관련 매출액의 {20}% 한도 내 부과",
+ "[C&E p.12] 가격이나 수량이 아닌 {기술}에 대한 합의를 담합으로 제재한 {최초} 사례",
+ "[C&E p.13] 경쟁사와의 정보 교환 자체가 위험할 수 있으므로 {면담}, {화합}, {의사 연락}은 하지 않는 것이 최선",
+ "[C&E p.13] 문제 소지가 있는 논의가 진행될 경우 명시적으로 {반대 의견을 표명}하고 {자리를 떠날} 것 (* 회사 복귀 후 {서면}으로 해당 내용 기록)",
+ "[C&E p.14] 주로 기업집단 내부 계열회사간 거래에서 문제되므로 '{부당 내부거래}'라 칭함",
+ "[C&E p.14] 거래상 실질적인 역할이 없는 특수관계인이나 다른 회사를 매개로 거래하는 행위(이른바 {통행세} 거래)",
+ "[C&E p.16] 검토 내용에 대한 {증거 자료}({금액 산출} 자료 등)를 보관",
+ "[C&E p.16] 계열사와 수의계약 시 {내부거래 심의} 등 회사 프로세스를 준수",
+ "[C&E p.18] FCPA 목적: 미국 기업의 {외국 공무원}에 대한 뇌물 행위 및 {회계 부정} 행위를 규제",
+ "[C&E p.19] 청탁금지법은 기존 형법이 규제하는 {뇌물죄}보다 {광범위}하게 부패 행위를 규제",
+ "[C&E p.20] 예외적으로 원활한 직무수행 및 {사교}·{의례}·{부조} 목적으로 제공하는 음식물·선물·경조사비 허용",
+ "[C&E p.21] {중개인}, {Agent}, {협력사} 등 제3자의 부패 행위는 회사의 행위로 간주",
+ "[C&E p.23] 비밀로 관리된 생산방법, 판매방법, 그 밖에 영업 활동에 유용한 {기술상} 또는 {경영상}의 정보",
+ "[C&E p.24] 영업비밀 침해 소송 제기된 다음 날 {사내 메일}을 통해 {관련 자료 삭제} 지시 → 의도적이고 광범위한 {증거인멸}",
+ "[C&E p.25] 경력 입사 후 이전 직장의 영업비밀을 {PC에 보관}하거나 {업무에 활용}하는 행위 금지",
+ "[C&E p.25] 입수 정보의 {영업비밀 해당 여부}, {입수 경로}, {비밀유지의무} 부담 여부 등을 확인",
+ "[C&E p.30] 정보를 제공한 사람과 1차 수령자 이외에도 {2차}, {다차} 정보수령자 또한 처벌!",
+ "[C&E p.31] '협력사'에는 자사와 거래나 계약을 {협의 중인} 회사까지도 포함",
+ "[C&E p.31] {6개월} 이내 주식을 매매하여 차익을 얻은 경우, 내부 정보 이용 여부 {불문}하고 해당 차익을 회사에 반환",
+ "[C&E p.33] 전략물자를 허가 받지 않고 수출할 경우 {우려 국가}나 {테러단체}의 군사력 향상으로 이어질 수 있음",
+ "[C&E p.36] 미국 연방양형기준: 효과적인 준법 감시 프로그램을 보유·실행하는 경우 기업에 대한 {형사책임}을 {감면}",
+ "[C&E p.37] 규제 강화 및 시대 변화로 {과거에 용인된} 행위도 이제는 위법한 행위로 평가될 수 있음",
+ "[C&E p.38] 위법 행위가 감지될 경우 즉시 {Compliance팀}에 알려야"
+];
+(function(){const box=document.getElementById('clozes');CLOZE.forEach(t=>{const p=document.createElement('p');
+ p.innerHTML=t.replace(/^\[(.+?)\]/,'<span class="pg">$1</span>').replace(/\{(.+?)\}/g,'<span class="cz">$1</span>');box.appendChild(p)});
+ box.addEventListener('click',e=>{if(e.target.classList.contains('cz'))e.target.classList.toggle('open')})})();
+function czAll(o){document.querySelectorAll('.cz').forEach(c=>c.classList.toggle('open',o))}
+
+/* ---------- 플래시카드 ---------- */
+const FC=[
+ ["정보","SKT 과징금은?","1,348억 원 (역대 최대, 부과)"],["정보","SKT 이탈자는?","83.5만 명"],["정보","SKT 피해금액(추정)은?","신규가입 중단 등 1조 원 이상"],
+ ["정보","롯데카드 최대 과징금은?","810억 원 (부과 가능)"],["정보","롯데카드 한 달 해지 고객은?","16만 명"],["정보","롯데카드 재발급 등 조치 비용은?","180억 원"],
+ ["정보","롯데카드 유출 인원과 구성은?","297만 명 = 28만 + 47만 + 222만"],["정보","롯데카드 28만 명 그룹에서 샌 민감정보는?","카드번호·비밀번호 2자리·유효기간·CVC·고객정보"],
+ ["정보","예스24 최대 과징금은?","201억 원 (부과 가능)"],["정보","예스24 서비스 마비 기간·원인은?","4일, 랜섬웨어 (2025.6.9)"],["정보","예스24가 해커에게 지불(추정)한 돈은?","48억 원"],
+ ["정보","쿠팡 유출 규모와 정보는?","계정 3,370만 개, 이름·전화번호·주소"],["정보","기업 해킹 하루 평균 / 누적은?","3.8건 / 6,447건 (2021년~올해 8월)"],
+ ["정보","5대 자산(순서대로)?","재무·물적·IT·인적·지적"],["정보","'기술·노하우·업무경험·지식'은 어떤 자산?","인적"],["정보","'특허·저작권·상표권·디자인권'은 어떤 자산?","지적"],
+ ["정보","'피싱메일로 구매대금 갈취'는 어떤 자산 위협?","재무"],["정보","비밀유지계약서 제5조의 제목은?","보안시스템 등을 통한 이력수집 및 활용 동의"],
+ ["정보","제5조 목적 3가지는?","영업비밀 보호·유출방지 / 정보통신망 운영·유지 / 회사 자산 오남용·업무외 사용 차단"],
+ ["정보","MDM과 EMM의 풀네임은?","Mobile Device Management / Enterprise Mobility Management"],["정보","MDM/EMM 통제 항목 4가지는?","테더링·PC연결·카메라 촬영·저장장치"],
+ ["정보","저장매체로 반입 제한되는 '기타' 기기 4가지는?","E-Book·PDA·게임기·전자사전"],["정보","촬영기기 반입 제한 4가지는?","디지털 카메라·필름 카메라·블랙박스·폴라로이드"],
+ ["정보","보안SW: 백신 / PC통제 / 문서 암호화 / 출력물?","V3 / Escort / Nasca / SecuPrint·PrintChaser"],["정보","출력물 보안 방식은?","보안용지, 워터마크 등 적용"],
+ ["정보","'25년 외부 유입 메일 건수는?","약 13억 8천만 건"],["정보","장비 차단 비율·건수는?","25.7%, 약 3억 6천만 건"],["정보","수신 메일 중 악성 포함 가능은?","39만 건 (0.038%)"],
+ ["정보","악성메일 3유형은?","개인정보 입력 유도 / 스크립트 파일 첨부 / 이력서 등 문서파일 첨부"],["정보","국세청 사칭 가짜 도메인은?","homtext.go.kr (정상 hometax.go.kr)"],
+ ["정보","S호텔 사례의 시기·인원·결과는?","'23.1월, 168명, 과태료·언론공개"],["정보","이직 준비 직원 사례의 시기·수법·결과는?","'23.10월, 파일명 의료비 영수증 위장, 징계 중 퇴직·형사 고소"],
+ ["정보","외부 메일 발신 3원칙은?","개인메일 금지 / 외부 1명↑ 개인별·비밀참조 / 첨부 시 부서장 승인"],["정보","첨부 외부 전송 시 회사 정책에 따라 쓰는 시스템은?","대외자료전송시스템"],
+ ["정보","챗GPT 기사 날짜와 매체는?","2023.9.27, 이코노미스트"],["정보","챗GPT 사고 C가 쓴 변환 앱은?","네이버 클로바"],["정보","챗GPT 사고 A의 프로그램은?","반도체 설비 계측 DB 다운로드 프로그램"],
+ ["정보","온라인 회의 플랫폼은?","Knox Meeting (외부 솔루션 지양)"],["정보","출장 중 PC 분실 시 신고 대상은?","부서장 및 보안 담당자"],["정보","재택근무 3원칙은?","자택에서만 / OS·백신 업데이트 최신화 / 촬영·전송 금지"],
+ ["정보","클린데스크 3가지는?","서랍 잠금·열쇠 방치 금지 / 비밀번호 포스트잇 금지 / 사용 후 파쇄"],["정보","회사내용 언급 3원칙은?","누설금지 / 개인의견 오인 주의 / 유관자 외 공유금지"],
+ ["정보","사고(징후) 발생 시 행동은?","부서장 보고 + 보안 부서 즉시 신고 → 포렌식 협조"],
+ ["C&E","전통적 Compliance 3요소는?","법령준수·내부통제·윤리경영"],["C&E","오늘날 Compliance의 정의는?","단순히 법을 지키는 데 그치지 않고 적극적으로 윤리적인 행동을 하는 것"],
+ ["C&E","준법경영 미비 리스크 3가지는?","회사 평판 Risk / 임직원 처벌 / 기관 제재"],["C&E","기관 제재 내용은?","벌금·과징금·인허가 및 수주 제한"],
+ ["C&E","주요 이슈 6분야는?","공정거래·부패방지·지식재산권·통상·소비자보호·기타"],["C&E","담합 대상 5가지(그림)는?","가격·생산량·판매지역·거래조건·입찰가격"],
+ ["C&E","담합 과징금 한도는?","위반기간 관련 매출액의 20%"],["C&E","독일차 기술 담합 결과는?","시정명령 + 과징금 423억 원 (4개사)"],
+ ["C&E","부당지원행위를 다른 말로?","부당 내부거래"],["C&E","통행세 거래란?","실질적 역할 없는 특수관계인·다른 회사를 매개로 거래"],
+ ["C&E","사익편취 규제 대상은?","총수 있는 공시대상기업집단 소속 회사"],["C&E","태광 김치 / 와인 / 총수 이익 / 과징금?","512톤·96억 / 46억(메르뱅) / 최소 33억 / 22억+고발"],
+ ["C&E","FCPA 목적은?","미국 기업의 외국 공무원 뇌물 및 회계 부정 규제"],["C&E","FCPA 외국 기업 요건 5가지는?","자회사·에이전시·미국 은행 송금·미국 영토 회의·미국 증권 발행"],
+ ["C&E","청탁금지법 정식 명칭과 시행일은?","부정청탁 및 금품등 수수의 금지에 관한 법률, 2016년 9월"],["C&E","청탁금지법 '공직자 등'은?","공무원, 공공기관·공직유관단체 임직원, 언론사 임직원, 국공립·사립학교 교직원 + 공무수행사인 + 배우자"],
+ ["C&E","금품 예외 목적은?","원활한 직무수행 및 사교·의례·부조"],["C&E","음식물·선물·경조사비 / 농수산물 / 조화·화환 한도?","각 5만 / 15만 / 10만 원"],
+ ["C&E","특정 현안 예시 4가지는?","공정위 조사 / 소방서 사업장 점검 / 조사자–피조사자 / 평가자–피평가자"],
+ ["C&E","부패 예방 ① 금지 행위 3가지 동사는?","제공·제안·약속"],["C&E","제3자의 부패 행위로 간주되는 대상 예시는?","중개인·Agent·협력사 → 회사의 행위로 간주"],
+ ["C&E","Two-way 영업비밀 관리는?","자사 영업비밀 유출 + 타사 영업비밀 부정유입"],["C&E","영업비밀 유형 2가지는?","기술 정보 / 경영 정보"],
+ ["C&E","LG–SK 사건 판정 기관과 결과는?","미국 ITC, LG 최종 승소 → SK가 2조 원 배상, 쟁송 취하"],["C&E","LG→SK 이직 인원·소속은?","100여 명, LG화학 전지사업본부"],
+ ["C&E","경력 입사자 금지 행위는?","이전 직장 영업비밀을 PC에 보관하거나 업무에 활용"],["C&E","생성형 AI 이슈 5가지는?","저작권 침해·개인정보 유출·허위 조작 정보·사회적 편견·딥페이크 오남용"],
+ ["C&E","생성형 AI 개발 시 3 / 사용 시 2?","검토 프로세스·지속 점검·저작권/개인정보 / 검증 후 이용·부적절 입력 금지"],
+ ["C&E","자본시장법 금지 2가지는?","미공개중요정보 이용 / 공시 자료 허위기재"],["C&E","한미약품 미공개정보 내용은?","신약 수출 계약 해지 (악재성)"],
+ ["C&E","한미약품 실형 선고자는?","1차 정보수령자 을(한미사이언스 직원)"],["C&E","한미약품 과징금 인원·주가는?","14명, 62만 → 42만 원"],
+ ["C&E","'협력사'의 범위는?","거래나 계약을 협의 중인 회사까지 포함"],["C&E","단기매매 차익 반환 기준은?","6개월 이내, 내부정보 이용 여부 불문"],
+ ["C&E","전략물자 지정 품목 수는?","약 1,600여 개"],["C&E","WA / AG / NSG / MTCR 대상은?","재래식 / 생화학 / 핵 / 미사일"],["C&E","수출통제 관련 안보리결의는?","제1540호"],
+ ["C&E","전략물자 예시 5가지는?","IC칩·계측기·네트워크 장비·밸브·펌프"],["C&E","수출 허가 확인 3단계는?","전략물자 여부 → 상황허가 대상 → 우려 거래자 목록"],
+ ["C&E","미국 연방양형기준 몇 장, 내용은?","제8장, 효과적 준법감시 프로그램 시 형사책임 감면"],["C&E","DOJ 평가지침이란?","검찰이 기업 Compliance Program 평가 시 고려 요소를 정리한 지침"],
+ ["C&E","삼성 Compliance Program 3요소(한글 포함)?","Prevent(예방)·Detect(모니터링)·Respond(사후관리)"],["C&E","위법 행위 감지 시?","즉시 Compliance팀에 알림"]
+];
+(function(){let deck=[],filt='all',flip=false;const el=id=>document.getElementById(id);
+ const card=el('fc');
+ const start=f=>{filt=f;deck=shuffle(FC.filter(c=>f==='all'||c[0]===f));show();
+   document.querySelectorAll('[data-fs]').forEach(b=>b.classList.toggle('p',b.dataset.fs===f))};
+ const show=()=>{card.classList.remove('flip');if(!deck.length){el('fcTag').textContent='';el('fcQ').textContent='🎉 이번 회차 완료! 다시 시작하려면 위 버튼을 누르세요.';el('fcA').textContent='';el('fcMeta').textContent='';return}
+   const c=deck[0];el('fcTag').textContent=c[0]==='정보'?'정보보호':'Compliance & Ethics';el('fcQ').textContent=c[1];
+   setTimeout(()=>el('fcA').textContent=c[2],200);el('fcMeta').textContent=`남은 카드 ${deck.length}장`};
+ card.onclick=()=>{if(deck.length)card.classList.toggle('flip')};
+ el('fcYes').onclick=()=>{deck.shift();show()};
+ el('fcNo').onclick=()=>{if(!deck.length)return;const c=deck.shift();deck.splice(Math.min(deck.length,3),0,c);show()};
+ document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>start(b.dataset.fs));
+ start('all')})();
+
+/* ---------- 고난도 문제 ---------- */
+/* mc: [id, 문제, 보기, 정답idx, 해설] / sa: [id, 문제, [인정답], 표시정답, 해설] */
+const HMC=[
+ ["h1","다음 중 '최대 부과 가능' 금액이 아니라 실제로 '부과'된 과징금은?",["롯데카드 810억","예스24 201억","SKT 1,348억","쿠팡 1조 원대"],2,"SKT만 '부과', 롯데·예스24는 '최대 부과 가능', 쿠팡 1조 원대는 기사 부제의 '위기'예요."],
+ ["h2","롯데카드 유출 정보 중 '비밀번호(2자리)·CVC'까지 유출된 그룹의 규모는?",["28만","47만","222만","297만"],0,"28만 그룹이에요. 47만·222만은 카드번호가 암호화돼 있었어요."],
+ ["h3","'메일 열람, 인터넷 사용 등으로 유입되는 악성코드 실시간 탐지'는 어떤 프로그램 설명인가?",["Escort","V3","Nasca","PrintChaser"],1,""],
+ ["h4","MDM/EMM 설치를 권하는 상황으로 슬라이드에 적힌 문구는?",["보안스티커를 분실했다면","매번 귀찮고 불편하다면","해외 출장 시","노트북을 반입할 때"],1,"'(매번 귀찮고 불편하다면)' 입문 시 자동으로 카메라가 차단되는 MDM, EMM 설치예요."],
+ ["h5","다음 중 정보보호 자료의 '저장매체 반입 제한' 대상이 아닌 것은?",["E-Book","PDA","블랙박스","전자사전"],2,"블랙박스는 '촬영기기' 반입 제한이에요."],
+ ["h6","사칭 메일 사례에서 첨부된 파일 형식과 유도한 행동은?",["PDF / 바로 인쇄","HTML / 저장 후 Internet Explorer로 열기","ZIP / 압축 해제","DOC / 매크로 사용"],1,""],
+ ["h7","챗GPT 사고 중 '네이버 클로바'가 등장하는 임직원은?",["A","B","C","등장하지 않음"],2,"C가 녹음 회의 내용을 클로바로 문서화한 뒤 챗GPT에 회의록을 요청했어요."],
+ ["h8","외부 화상회의 솔루션(Zoom 등)에 대한 슬라이드 표현은?",["금지","지양","허용","부서장 승인 시 허용"],1,"녹음·반출은 '금지', 외부 솔루션은 '지양'이에요."],
+ ["h9","정보보호 p.24에 따르면 사고 경위를 제대로 파악하는 것은 무엇인가?",["회사 평판을 지키는 방법","임직원 스스로를 보호하는 방법","과징금을 줄이는 방법","형사처벌을 피하는 방법"],1,""],
+ ["h10","'관계사 동기들에게도 조심!'이 속한 원칙은?",["누설금지","개인의견 오인 주의","업무 유관자 외 공유금지","촬영 금지"],2,""],
+ ["h11","준법경영 미비 리스크에서 '과징금'이 등장하는 곳은?",["임직원 처벌만","기관 제재만","임직원 처벌과 기관 제재 둘 다","회사 평판 Risk"],2,""],
+ ["h12","최근 법률 환경에서 '거래선들의 제보 증가'의 이유로 든 것은?",["내부고발 보상 확대","경영 환경이 어려워짐","SNS 확산","정부 포상금"],1,""],
+ ["h13","주요 Compliance 이슈 6분야 중 슬라이드에서 강조 표시된 항목이 하나도 없는 분야는?",["통상","기타","소비자보호","부패방지"],2,""],
+ ["h14","독일 승용차 담합 사례의 출발점이 된 규제는?",["연비 규제","질소산화물 배출 허용 기준 규제 강화","탄소세 도입","요소수 수입 제한"],1,""],
+ ["h15","담합 예방 가이드에서 협회 참석 전 사전 확인할 항목이 아닌 것은?",["목적","주제","참석자","회비"],3,"목적·주제·내용·참석자예요."],
+ ["h16","태광 사례에서 메르뱅 와인 구매를 지시한 곳은?",["총수 비서실","그룹 경영기획실","각 계열사 구매팀","휘슬링락CC"],1,""],
+ ["h17","태광 총수일가 이익 33억 원은 어떤 형태로 지급됐나?",["주식 양도","배당, 급여 등","부동산","상품권"],1,""],
+ ["h18","FCPA 적용 요건의 '셋째'는?",["미국 내 에이전시 통해 부패 행위","미국 은행을 통해 뇌물 송금","미국 영토에서 관련 회의","미국에서 증권 발행"],1,"자·에·은·회·증 순서예요."],
+ ["h19","청탁금지법상 선물에 해당하는 것은?",["현금","주식","공연관람권","수표"],2,"상품권(커피 기프티콘·공연관람권 등)은 선물에 포함돼요."],
+ ["h20","공직자 거래처 담당자의 승진 축하 화분 한도는? (자료 기준)",["5만 원","10만 원","승진은 경조사가 아니라 경조사비 예외 적용 안 됨","15만 원"],2,"승진은 경조사가 아니에요. 조화·화환 10만 원은 경조사(결혼·장례)에 쓰는 경우예요."],
+ ["h21","부패 예방 가이드에서 공직자 선물·접대·기부·후원 시 필요한 것은?",["부서장 승인","각 사 프로세스 준수 + Compliance팀 검토","보안 부서 신고","법무팀 공증"],1,""],
+ ["h22","C&E 자료의 영업비밀 정의에만 있는 표현은?",["공공연히 알려져 있지 않고","비밀로 관리된","독립된 가치","기술상 또는 경영상의 정보"],1,"'비밀로 관리된'은 C&E p.23에만 있어요. 정보보호 p.6은 '독립된 경제적 가치'."],
+ ["h23","SK이노베이션의 자료 삭제 지시 메일에서 '특히 세심히' 보라고 한 대상은?",["SKBA","LG화학","ITC","전지사업본부"],0,""],
+ ["h24","Two-way 관리에서 '경력직 직원 통한 유입'의 결과로 슬라이드에 없는 것은?",["수사·구속·압수수색","손해배상책임","회사 책임·이미지 실추","기술·투자비용 상실"],3,"기술·투자비용 상실은 자사 영업비밀 '유출' 쪽 결과예요."],
+ ["h25","생성형 AI '사용 시' 입력하지 않도록 유의할 대상으로 명시된 것은?",["개인정보·저작권","영업비밀·저작권","학습 데이터","소스코드"],1,""],
+ ["h26","한미약품 사례에서 '한미약품 직원 E'는 누구에게서 정보를 받았나?",["갑","을","A","F"],1,"을 → E → I → J 경로예요."],
+ ["h27","자본시장 예방 가이드에서 거래가 금지된 '해당 회사'에 포함되지 않는 것은?",["계열사","피인수회사","협력사","경쟁사"],3,"자료는 계열사·피인수회사·협력사(협의 중 포함)예요."],
+ ["h28","전략물자 비해당 품목이라도 '상황 허가'가 필요한 경우는?",["대금이 클 때","러시아 등 우려 국가와 상황허가 대상품목 거래 의심 징후가 있을 때","처음 거래할 때","신용장 거래일 때"],1,""],
+ ["h29","국제 수출통제 체제 그림의 가운데 놓인 것은?",["WA","MTCR","안보리결의 제1540호","NSG"],2,""],
+ ["h30","삼성 Compliance Program 그림 가운데 문구는?",["준법은 최선의 방안","법규 위반에 따르는 모든 위험 최소화","회사와 임직원 보호","무관용 원칙"],1,""],
+ ["h31","'위법 행위 감지'와 '보안사고 징후'의 신고처를 바르게 짝지은 것은?",["보안 부서 / Compliance팀","Compliance팀 / 부서장 보고 + 보안 부서","부서장 / 보안 담당자","Compliance팀 / Compliance팀"],1,"C&E는 Compliance팀, 정보보호는 부서장 보고 + 보안 부서예요."],
+ ["h32","다음 중 두 과목 모두에서 다룬 주제는?",["전략물자","생성형 AI","담합","클린데스크"],1,"정보보호 p.15(활용 주의)와 C&E p.26~28(개발·사용)에 모두 나와요. 영업비밀도 두 과목 공통이에요."]
+];
+const HSA=[
+ ["s1","예스24 랜섬웨어 공격 날짜는? (예: 2025.1.1)",["2025.6.9","202569","2025년6월9일","6월9일","69"],"2025년 6월 9일",""],
+ ["s2","기업 해킹 누적 건수(2021년~올해 8월)는?",["6447"],"6,447건",""],
+ ["s3","롯데카드 유출 3그룹 중 가장 큰 그룹은 몇 만 명?",["222"],"222만",""],
+ ["s4","SKT가 유심해킹 후 대국민 사과까지 걸린 날은? (기사 부제)",["19"],"19일",""],
+ ["s5","Knox 외부 발신 화면에서 발신 대기 시간은 몇 초?",["20"],"20초",""],
+ ["s6","PC통제 프로그램이 제어하는 통신/저장 장치 예시 두 가지 중 하나는?",["wifi","usb","와이파이","wifiusb"],"Wi-Fi, USB",""],
+ ["s7","출력물 보안이 대상으로 하는 자료 등급 두 가지 중 하나는?",["대외비","극비","대외비극비"],"대외비, 극비",""],
+ ["s8","T경쟁사 이직자가 위장한 가짜 파일명에 들어간 단어는?",["의료비영수증","의료비"],"의료비 영수증",""],
+ ["s9","챗GPT 사고 A의 소스코드는 어떤 데이터베이스 다운로드 프로그램이었나? (○○ 설비 계측)",["반도체","반도체설비계측","반도체설비계측db"],"반도체 설비 계측 DB",""],
+ ["s10","정보보호 p.5: 보호 대상은 기업 내 모든 ○·○형 자산",["유무","유무형"],"유·무형",""],
+ ["s11","비밀유지계약서에서 이력수집 동의를 규정한 조항은 제 몇 조?",["5"],"제5조",""],
+ ["s12","오늘날 Compliance가 포괄하는 프로그램 이름은? (영문)",["ethicsandcomplianceprogram","ethicsandcompliance"],"Ethics and Compliance Program",""],
+ ["s13","Compliance를 강화하는 배경이 된 '○○○ Standard'",["global","글로벌","globalstandard","글로벌스탠다드"],"Global Standard",""],
+ ["s14","담합 사례의 독일 4개사가 공감대를 형성한 문장: '질소산화물을 항상 ○○로 저감할 필요는 없다'",["최대"],"최대",""],
+ ["s15","태광 김치 생산 회사 이름은?",["휘슬링락cc","휘슬링락"],"휘슬링락CC",""],
+ ["s16","태광 와인 회사 이름은?",["메르뱅"],"메르뱅",""],
+ ["s17","청탁금지법 예외 목적 4가지 중 '원활한 직무수행' 외 하나는?",["사교","의례","부조","사교의례부조"],"사교·의례·부조",""],
+ ["s18","공무원·언론인 등에 더해 청탁금지법 대상에 포함되는 가족은?",["배우자"],"배우자",""],
+ ["s19","LG화학의 현재 사명은? (자료 표기)",["lg에너지솔루션"],"LG에너지솔루션",""],
+ ["s20","LG화학에서 대거 이직한 직원들의 소속 본부는?",["전지사업본부","전지사업"],"전지사업본부",""],
+ ["s21","영업비밀 유형 '기술 정보' 예시 중 실패해도 비밀인 것은? (○○○ 실험 데이터)",["실패한","실패","실패한실험데이터"],"실패한 실험 데이터",""],
+ ["s22","한미약품 1차 정보수령자 '을'의 소속 회사는?",["한미사이언스"],"한미사이언스",""],
+ ["s23","한미약품 사례 5차 정보수령자는 누구의 직장동료인가? (알파벳)",["c"],"C",""],
+ ["s24","재래식 무기 수출통제 체제 WA의 풀네임 첫 단어는?",["wassenaar","바세나르","wassenaararrangement"],"Wassenaar (Arrangement)",""],
+ ["s25","AG의 풀네임은?",["australiagroup","호주그룹","오스트레일리아그룹"],"Australia Group",""],
+ ["s26","전략물자 확인 2단계는 '○○ 허가 대상 확인'",["상황"],"상황",""],
+ ["s27","Compliance Program 평가지침을 만든 미국 기관 약자는?",["doj"],"DOJ",""],
+ ["s28","C&E p.37: 준법은 ○○ 가능한 사업을 위한 최선의 방안",["지속"],"지속",""]
+];
+const norm=s=>{let v=String(s).toLowerCase().replace(/[\s,.\-·@()'"~/]/g,'').replace(/^(약|제)/,'');let p;do{p=v;v=v.replace(/(억원|만원|조원|억|만|조|원|명|개월|월|일|건|개|년|장|팀|가지|여|초|%)$/,'')}while(v!==p&&v);return v};
+(function(){const root=document.getElementById('hard');
+ function render(mode){
+  const wrong=LS.get('gb_wrong',{});
+  let mc=HMC, sa=HSA;
+  if(mode==='wrong'){mc=HMC.filter(q=>wrong[q[0]]);sa=HSA.filter(q=>wrong[q[0]])}
+  mc=shuffle(mc);sa=shuffle(sa);
+  const total=mc.length+sa.length;let done=0,right=0;root.innerHTML='';
+  const bar=document.createElement('div');bar.className='qbar';
+  bar.innerHTML=`<span class="st">${mode==='wrong'?'오답만':'전체'} ${total}문제 · 정답 <b class="r">0</b> / <b class="d">0</b></span><span><button data-m="all">전체 다시</button> <button data-m="wrong">오답만 풀기 (${Object.keys(wrong).length})</button> <button data-m="clear">오답노트 비우기</button></span>`;
+  root.appendChild(bar);
+  bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='clear'){LS.set('gb_wrong',{});render('all')}else render(b.dataset.m);root.scrollIntoView({behavior:'smooth'})});
+  if(!total){const p=document.createElement('p');p.className='note';p.textContent='오답노트가 비어 있어요. 전체 문제부터 풀어 보세요.';root.appendChild(p);return}
+  const upd=()=>{bar.querySelector('.r').textContent=right;bar.querySelector('.d').textContent=done};
+  const rec=(id,ok)=>{const w=LS.get('gb_wrong',{});if(ok)delete w[id];else w[id]=1;LS.set('gb_wrong',w)};
+  const fin=(e,ok,ans,exp,id)=>{done++;if(ok)right++;rec(id,ok);e.innerHTML=(ok?'<b style="color:var(--green)">정답!</b> ':`<b style="color:var(--red)">오답</b> 정답은 <b>${ans}</b>. `)+(exp||'');e.classList.add('show');upd()};
+  const h=t=>{const x=document.createElement('h3');x.textContent=t;root.appendChild(x)};
+  if(mc.length)h('고난도 객관식');
+  mc.forEach((q,n)=>{const [id,t,opts,ans,exp]=q;const order=shuffle([0,1,2,3]);const d=document.createElement('div');d.className='q';
+   d.innerHTML=`<div class="qt"><b>${n+1}</b>${t}</div>`;const o=document.createElement('div');o.className='opts';const e=document.createElement('div');e.className='exp';
+   order.forEach((k,i)=>{const b=document.createElement('button');b.textContent=`${'①②③④'[i]} ${opts[k]}`;b.onclick=()=>{[...o.children].forEach((x,j)=>{x.disabled=true;if(order[j]===ans)x.classList.add('ok')});if(k!==ans)b.classList.add('ng');fin(e,k===ans,opts[ans],exp,id)};o.appendChild(b)});
+   d.append(o,e);root.appendChild(d)});
+  if(sa.length)h('고난도 단답형');
+  sa.forEach((q,n)=>{const [id,t,acc,shown,exp]=q;const d=document.createElement('div');d.className='q';
+   d.innerHTML=`<div class="qt"><b>${n+1}</b>${t}</div><div class="sa"><input placeholder="답 입력" autocomplete="off"><button class="b p">확인</button><button class="b">모르겠어요</button></div><div class="exp"></div>`;
+   const inp=d.querySelector('input'),[go,ps]=d.querySelectorAll('.sa button'),e=d.querySelector('.exp');
+   const lock=()=>{inp.disabled=go.disabled=ps.disabled=true};
+   const chk=()=>{const v=norm(inp.value);if(!v){inp.focus();return}const ok=acc.some(a=>norm(a)===v);lock();inp.classList.add(ok?'ok':'ng');fin(e,ok,shown,exp,id)};
+   go.onclick=chk;inp.onkeydown=ev=>{if(ev.key==='Enter')chk()};ps.onclick=()=>{lock();inp.classList.add('ng');fin(e,false,shown,exp,id)};
+   root.appendChild(d)});
+ }
+ render('all')})();
+
+/* ---------- 체크리스트 ---------- */
+const CHK=["SKT·롯데카드·예스24 피해 표 9칸(과징금·고객·비용)을 빈칸 없이 말할 수 있다","롯데카드 28만/47만/222만 그룹별 유출 정보 차이를 안다","5대 자산을 순서대로, 각 위협 사례와 함께 말할 수 있다","비밀유지계약서 제5조 제목과 목적 3가지, 보안검색(차량 포함)을 안다","MDM·EMM 풀네임과 통제 항목 4가지를 안다","저장매체 vs 촬영기기 반입 제한 목록을 구분한다","보안SW 4분류·5개 프로그램 이름을 짝지을 수 있다","메일 숫자 4개(13억 8천만·25.7%·74.3%·39만=0.038%)를 안다","악성메일 3유형과 사칭 도메인(homtext vs hometax)을 안다","S호텔과 T경쟁사 사례의 시기·성격·결과를 구분한다","외부 메일 3원칙과 대외자료전송시스템을 안다","챗GPT 사고 A·B·C와 날짜(2023.9.27)를 안다","출장·재택·클린데스크·입손조심 원칙을 각 3개씩 말할 수 있다","신고처 4종(PC 분실·사고징후·위법 행위·전략물자)을 구분한다","전통적 vs 오늘날 Compliance, 미비 리스크 3종의 세부 내용을 안다","이슈 6분야와 강조 항목을 안다","담합 정의·대상 5·성립요건 2·규제 2·20%·독일차 423억을 안다","부당지원 유형 2·통행세·사익편취·태광 숫자(512톤·96억·46억·33억·22억)를 안다","FCPA 목적·대상·요건 5가지를 순서대로 안다","청탁금지법 2016.9·대상·5/5/5·15·10·상품권·경조사 범위·특정 현안 4개를 안다","부패 예방 3원칙(제공·제안·약속 / Compliance팀 / 제3자=회사 행위)을 안다","영업비밀 정의 두 버전, Two-way, 유형 2, LG–SK(100여 명·증거인멸·2조)를 안다","이전 직장 자료 보관·활용 금지, 예방 3원칙(출처 표시·입수 확인·NDA)을 안다","생성형 AI 이슈 5·개발 3·사용 2를 구분한다","한미약품(악재·14명·62→42만·을=한미사이언스·실형·5차)과 예방 3원칙(협의 중 협력사·6개월)을 안다","전략물자 1,600여 개·WA/AG/NSG/MTCR/1540호·예시 5·확인 3단계·수출 허가 vs 상황 허가를 안다","연방양형기준 제8장·DOJ·Prevent/Detect(모니터링)/Respond(사후관리)를 안다"];
+(function(){const box=document.getElementById('chk');const st=LS.get('gb_chk',{});
+ CHK.forEach((t,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${st[i]?'checked':''}><span>${t}</span>`;
+  l.querySelector('input').onchange=e=>{const s=LS.get('gb_chk',{});s[i]=e.target.checked;LS.set('gb_chk',s)};box.appendChild(l)})})();
+</script>
+</body>
+</html>
