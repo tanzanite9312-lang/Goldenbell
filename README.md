@@ -11,18 +11,13 @@ SVP 경력입문교육 '정책골든벨' 대비 학습 노트입니다.
 `index.html`(배포용) 파일 하나로 되어 있어요. 브라우저에서 열면 바로 볼 수 있어요.
 
 교육 슬라이드 이미지는 넣지 않았고, 도식은 모두 새로 그렸어요.
-사내 교육 내용을 정리한 자료이므로 저장소는 비공개로 유지하세요.
 
-## 파일 주소
+## 페이지 주소 (GitHub Pages)
 
-| 파일 | 용도 | GitHub 주소 |
+| 페이지 | 용도 | 주소 |
 |---|---|---|
-| index.html | 배포용 (동기들과 공유) | https://github.com/tanzanite9312-lang/Goldenbell/blob/main/index.html |
-| deep.html | 개인 심화학습용 | https://github.com/tanzanite9312-lang/Goldenbell/blob/main/deep.html |
-
-- 비공개 저장소라서 이 주소는 저장소 주인 계정으로 로그인했을 때만 열려요.
-- GitHub 화면에서는 코드로 보여요. 페이지로 보려면 파일 화면 오른쪽 위 다운로드(Download raw file) 버튼으로 받아서 브라우저로 여세요.
-- 다른 분께는 주소 대신 index.html 파일을 사내 메일·메신저로 전달하세요.
+| index.html | 배포용 (동기들과 공유) | https://tanzanite9312-lang.github.io/Goldenbell/ |
+| deep.html | 개인 심화학습용 | https://tanzanite9312-lang.github.io/Goldenbell/deep.html |
 
 ## deep.html (개인 심화학습용)
 
